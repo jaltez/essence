@@ -1,0 +1,23 @@
+{
+  "name": "Essence Light",
+  "background": "#FBF8F3",
+  "foreground": "#201E1C",
+  "cursorColor": "#6A43B0",
+  "selectionBackground": "#EBE4F7",
+  "black": "#201E1C",
+  "red": "#B12532",
+  "green": "#417820",
+  "yellow": "#91680A",
+  "blue": "#1063AE",
+  "purple": "#6A43B0",
+  "cyan": "#087485",
+  "white": "#D3CFC8",
+  "brightBlack": "#5D5954",
+  "brightRed": "#AE4F0C",
+  "brightGreen": "#4E8C28",
+  "brightYellow": "#A87A14",
+  "brightBlue": "#2576C4",
+  "brightPurple": "#9F337F",
+  "brightCyan": "#178A9C",
+  "brightWhite": "#FBF8F3"
+}

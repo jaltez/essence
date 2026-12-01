@@ -1,0 +1,24 @@
+# Essence Light for Ghostty
+background = #FBF8F3
+foreground = #201E1C
+cursor-color = #6A43B0
+cursor-text = #FBF8F3
+selection-background = #EBE4F7
+selection-foreground = #11100E
+
+palette = 0=#201E1C
+palette = 1=#B12532
+palette = 2=#417820
+palette = 3=#91680A
+palette = 4=#1063AE
+palette = 5=#6A43B0
+palette = 6=#087485
+palette = 7=#D3CFC8
+palette = 8=#5D5954
+palette = 9=#AE4F0C
+palette = 10=#4E8C28
+palette = 11=#A87A14
+palette = 12=#2576C4
+palette = 13=#9F337F
+palette = 14=#178A9C
+palette = 15=#FBF8F3

@@ -1,0 +1,34 @@
+/* Essence Dark: CSS Custom Properties */
+:root {
+  /* Backgrounds */
+  --es-bg:           #171615;
+  --es-bg-panel:     #10100F;
+  --es-bg-surface:   #1F1E1C;
+  --es-bg-code:      #1C1B1A;
+  --es-bg-hover:     #272523;
+  --es-bg-select:    #2B2636;
+
+  /* Text */
+  --es-strong:       #F4F2EF;
+  --es-fg:           #E3E0DC;
+  --es-dim:          #C3BFB9;
+  --es-meta:         #A7A29C;
+  --es-faint:        #94908A;
+  --es-chip-fg:      #141312;
+
+  /* Lines */
+  --es-border:       #3C3935;
+  --es-border-quiet: #272523;
+  --es-border-focus: #8A6FD0;
+  --es-rule:         #33302D;
+
+  /* Accents */
+  --es-violet:       #C0A3FF;
+  --es-pink:         #EF93D9;
+  --es-red:          #FE8589;
+  --es-orange:       #FCA169;
+  --es-yellow:       #ECC865;
+  --es-lime:         #9DD677;
+  --es-cyan:         #60D3E9;
+  --es-azure:        #7CBBFC;
+}

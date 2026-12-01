@@ -1,0 +1,34 @@
+/* Essence Light: CSS Custom Properties */
+:root {
+  /* Backgrounds */
+  --es-bg:           #FBF8F3;
+  --es-bg-panel:     #F2EEE8;
+  --es-bg-surface:   #FFFFFF;
+  --es-bg-code:      #F3EFE9;
+  --es-bg-hover:     #EAE5DD;
+  --es-bg-select:    #EBE4F7;
+
+  /* Text */
+  --es-strong:       #11100E;
+  --es-fg:           #201E1C;
+  --es-dim:          #3C3935;
+  --es-meta:         #5D5954;
+  --es-faint:        #746F6A;
+  --es-chip-fg:      #FBF8F3;
+
+  /* Lines */
+  --es-border:       #D3CFC8;
+  --es-border-quiet: #E7E2DC;
+  --es-border-focus: #6A43B0;
+  --es-rule:         #DDD8D0;
+
+  /* Accents */
+  --es-violet:       #6A43B0;
+  --es-pink:         #9F337F;
+  --es-red:          #B12532;
+  --es-orange:       #AE4F0C;
+  --es-yellow:       #91680A;
+  --es-lime:         #417820;
+  --es-cyan:         #087485;
+  --es-azure:        #1063AE;
+}

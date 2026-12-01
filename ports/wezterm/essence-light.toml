@@ -1,0 +1,21 @@
+# Essence Light for WezTerm
+[metadata]
+name = "Essence Light"
+
+[colors]
+foreground = "#201E1C"
+background = "#FBF8F3"
+cursor_bg = "#6A43B0"
+cursor_fg = "#FBF8F3"
+cursor_border = "#6A43B0"
+selection_bg = "#EBE4F7"
+selection_fg = "#11100E"
+scrollbar_thumb = "#D3CFC8"
+split = "#E7E2DC"
+
+ansi = [
+  "#201E1C", "#B12532", "#417820", "#91680A", "#1063AE", "#6A43B0", "#087485", "#D3CFC8",
+]
+brights = [
+  "#5D5954", "#AE4F0C", "#4E8C28", "#A87A14", "#2576C4", "#9F337F", "#178A9C", "#FBF8F3",
+]

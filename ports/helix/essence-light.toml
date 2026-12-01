@@ -1,0 +1,65 @@
+# Essence Light for Helix
+
+"ui.background" = { bg = "bg" }
+"ui.text" = { fg = "fg" }
+"ui.text.focus" = { fg = "strong", modifiers = ["bold"] }
+"ui.cursor" = { fg = "chip_fg", bg = "violet" }
+"ui.cursorline.primary" = { bg = "bg_hover" }
+"ui.selection" = { bg = "bg_select" }
+"ui.linenr" = { fg = "faint" }
+"ui.linenr.selected" = { fg = "strong" }
+"ui.statusline" = { fg = "meta", bg = "bg_panel" }
+"ui.statusline.normal" = { fg = "chip_fg", bg = "violet", modifiers = ["bold"] }
+"ui.statusline.insert" = { fg = "chip_fg", bg = "lime", modifiers = ["bold"] }
+"ui.statusline.select" = { fg = "chip_fg", bg = "orange", modifiers = ["bold"] }
+"ui.popup" = { fg = "fg", bg = "bg_surface" }
+"ui.window" = { fg = "border_quiet" }
+"ui.menu" = { fg = "dim", bg = "bg_surface" }
+"ui.menu.selected" = { fg = "strong", bg = "bg_select" }
+
+"comment" = { fg = "faint", modifiers = ["italic"] }
+"keyword" = { fg = "violet" }
+"function" = { fg = "cyan" }
+"type" = { fg = "azure" }
+"string" = { fg = "lime" }
+"constant" = { fg = "orange" }
+"constant.numeric" = { fg = "orange" }
+"operator" = { fg = "pink" }
+"attribute" = { fg = "yellow" }
+"punctuation" = { fg = "meta" }
+"variable" = { fg = "fg" }
+"markup.heading" = { fg = "violet", modifiers = ["bold"] }
+"markup.raw" = { fg = "orange" }
+"markup.link.url" = { fg = "azure", underline = { style = "line" } }
+
+"diagnostic.error" = { underline = { color = "red", style = "curl" } }
+"diagnostic.warning" = { underline = { color = "yellow", style = "curl" } }
+"error" = "red"
+"warning" = "yellow"
+"info" = "azure"
+"hint" = "cyan"
+"diff.plus" = "lime"
+"diff.minus" = "red"
+"diff.delta" = "orange"
+
+[palette]
+bg = "#FBF8F3"
+bg_panel = "#F2EEE8"
+bg_surface = "#FFFFFF"
+bg_hover = "#EAE5DD"
+bg_select = "#EBE4F7"
+strong = "#11100E"
+fg = "#201E1C"
+dim = "#3C3935"
+meta = "#5D5954"
+faint = "#746F6A"
+chip_fg = "#FBF8F3"
+border_quiet = "#E7E2DC"
+violet = "#6A43B0"
+pink = "#9F337F"
+red = "#B12532"
+orange = "#AE4F0C"
+yellow = "#91680A"
+lime = "#417820"
+cyan = "#087485"
+azure = "#1063AE"

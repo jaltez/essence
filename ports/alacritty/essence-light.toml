@@ -1,0 +1,32 @@
+# Essence Light for Alacritty
+[colors.primary]
+background = "#FBF8F3"
+foreground = "#201E1C"
+
+[colors.cursor]
+text = "#FBF8F3"
+cursor = "#6A43B0"
+
+[colors.selection]
+text = "#11100E"
+background = "#EBE4F7"
+
+[colors.normal]
+black   = "#201E1C"
+red     = "#B12532"
+green   = "#417820"
+yellow  = "#91680A"
+blue    = "#1063AE"
+magenta = "#6A43B0"
+cyan    = "#087485"
+white   = "#D3CFC8"
+
+[colors.bright]
+black   = "#5D5954"
+red     = "#AE4F0C"
+green   = "#4E8C28"
+yellow  = "#A87A14"
+blue    = "#2576C4"
+magenta = "#9F337F"
+cyan    = "#178A9C"
+white   = "#FBF8F3"

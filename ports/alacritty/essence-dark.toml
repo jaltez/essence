@@ -1,0 +1,32 @@
+# Essence Dark for Alacritty
+[colors.primary]
+background = "#171615"
+foreground = "#E3E0DC"
+
+[colors.cursor]
+text = "#141312"
+cursor = "#C0A3FF"
+
+[colors.selection]
+text = "#F4F2EF"
+background = "#2B2636"
+
+[colors.normal]
+black   = "#171615"
+red     = "#FE8589"
+green   = "#9DD677"
+yellow  = "#ECC865"
+blue    = "#7CBBFC"
+magenta = "#C0A3FF"
+cyan    = "#60D3E9"
+white   = "#E3E0DC"
+
+[colors.bright]
+black   = "#746F6A"
+red     = "#FCA169"
+green   = "#B1E28F"
+yellow  = "#F4D680"
+blue    = "#96CAFD"
+magenta = "#EF93D9"
+cyan    = "#80DFEF"
+white   = "#F4F2EF"

@@ -1,0 +1,21 @@
+# Essence Dark for WezTerm
+[metadata]
+name = "Essence Dark"
+
+[colors]
+foreground = "#E3E0DC"
+background = "#171615"
+cursor_bg = "#C0A3FF"
+cursor_fg = "#141312"
+cursor_border = "#C0A3FF"
+selection_bg = "#2B2636"
+selection_fg = "#F4F2EF"
+scrollbar_thumb = "#3C3935"
+split = "#272523"
+
+ansi = [
+  "#171615", "#FE8589", "#9DD677", "#ECC865", "#7CBBFC", "#C0A3FF", "#60D3E9", "#E3E0DC",
+]
+brights = [
+  "#746F6A", "#FCA169", "#B1E28F", "#F4D680", "#96CAFD", "#EF93D9", "#80DFEF", "#F4F2EF",
+]

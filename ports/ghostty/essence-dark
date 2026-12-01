@@ -1,0 +1,24 @@
+# Essence Dark for Ghostty
+background = #171615
+foreground = #E3E0DC
+cursor-color = #C0A3FF
+cursor-text = #141312
+selection-background = #2B2636
+selection-foreground = #F4F2EF
+
+palette = 0=#171615
+palette = 1=#FE8589
+palette = 2=#9DD677
+palette = 3=#ECC865
+palette = 4=#7CBBFC
+palette = 5=#C0A3FF
+palette = 6=#60D3E9
+palette = 7=#E3E0DC
+palette = 8=#746F6A
+palette = 9=#FCA169
+palette = 10=#B1E28F
+palette = 11=#F4D680
+palette = 12=#96CAFD
+palette = 13=#EF93D9
+palette = 14=#80DFEF
+palette = 15=#F4F2EF

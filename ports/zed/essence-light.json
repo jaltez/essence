@@ -1,0 +1,93 @@
+{
+  "$schema": "https://zed.dev/schema/themes/v0.2.0.json",
+  "name": "Essence",
+  "author": "Javier Altez",
+  "themes": [
+    {
+      "name": "Essence Light",
+      "appearance": "light",
+      "style": {
+        "border": "#D3CFC8",
+        "border.variant": "#E7E2DC",
+        "border.focused": "#6A43B0",
+        "background": "#F2EEE8",
+        "surface.background": "#FFFFFF",
+        "elevated_surface.background": "#FFFFFF",
+        "editor.background": "#FBF8F3",
+        "editor.foreground": "#201E1C",
+        "editor.gutter.background": "#FBF8F3",
+        "editor.active_line.background": "#EAE5DD",
+        "editor.line_number": "#746F6A",
+        "editor.active_line_number": "#11100E",
+        "text": "#201E1C",
+        "text.muted": "#5D5954",
+        "text.accent": "#6A43B0",
+        "status_bar.background": "#F2EEE8",
+        "title_bar.background": "#F2EEE8",
+        "tab_bar.background": "#F2EEE8",
+        "tab.active_background": "#FBF8F3",
+        "tab.inactive_background": "#F2EEE8",
+        "terminal.background": "#F2EEE8",
+        "terminal.foreground": "#201E1C",
+        "terminal.ansi.black": "#201E1C",
+        "terminal.ansi.red": "#B12532",
+        "terminal.ansi.green": "#417820",
+        "terminal.ansi.yellow": "#91680A",
+        "terminal.ansi.blue": "#1063AE",
+        "terminal.ansi.magenta": "#6A43B0",
+        "terminal.ansi.cyan": "#087485",
+        "terminal.ansi.white": "#D3CFC8",
+        "terminal.ansi.bright_black": "#5D5954",
+        "terminal.ansi.bright_red": "#AE4F0C",
+        "terminal.ansi.bright_green": "#4E8C28",
+        "terminal.ansi.bright_yellow": "#A87A14",
+        "terminal.ansi.bright_blue": "#2576C4",
+        "terminal.ansi.bright_magenta": "#9F337F",
+        "terminal.ansi.bright_cyan": "#178A9C",
+        "terminal.ansi.bright_white": "#FBF8F3",
+        "error": "#B12532",
+        "warning": "#91680A",
+        "info": "#1063AE",
+        "created": "#417820",
+        "modified": "#AE4F0C",
+        "deleted": "#B12532",
+        "syntax": {
+          "comment": {
+            "color": "#746F6A",
+            "font_style": "italic"
+          },
+          "keyword": {
+            "color": "#6A43B0"
+          },
+          "function": {
+            "color": "#087485"
+          },
+          "type": {
+            "color": "#1063AE"
+          },
+          "string": {
+            "color": "#417820"
+          },
+          "number": {
+            "color": "#AE4F0C"
+          },
+          "constant": {
+            "color": "#AE4F0C"
+          },
+          "operator": {
+            "color": "#9F337F"
+          },
+          "attribute": {
+            "color": "#91680A"
+          },
+          "punctuation": {
+            "color": "#5D5954"
+          },
+          "variable": {
+            "color": "#201E1C"
+          }
+        }
+      }
+    }
+  ]
+}

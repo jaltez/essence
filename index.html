@@ -1,0 +1,2333 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Essence, an OKLCH dark and light color scheme for editors and terminals</title>
+  <meta name="description" content="Essence is a warm graphite and warm paper color scheme calibrated in OKLCH with WCAG AA and APCA contrast floors. Download ready-to-use configs for VS Code, Neovim, Helix, Zed, Ghostty, Kitty, Alacritty, WezTerm, Windows Terminal, iTerm2, CSS, and Tailwind." />
+  <meta name="author" content="Javier Altez" />
+  <meta name="robots" content="index, follow" />
+  <meta name="color-scheme" content="dark light" />
+  <meta name="theme-color" content="#171615" id="meta-theme-color" />
+  <link rel="canonical" href="https://jaltez.github.io/essence/" />
+  <meta property="og:type" content="website" />
+  <meta property="og:site_name" content="Essence" />
+  <meta property="og:url" content="https://jaltez.github.io/essence/" />
+  <meta property="og:title" content="Essence, an OKLCH dark and light color scheme for editors and terminals" />
+  <meta property="og:description" content="Warm graphite dark mode and warm paper light mode calibrated in OKLCH. Get color scheme configs for 14 editors, terminals, and web tools." />
+  <meta name="twitter:card" content="summary" />
+  <meta name="twitter:title" content="Essence, an OKLCH dark and light color scheme" />
+  <meta name="twitter:description" content="Warm graphite and warm paper color scheme calibrated in OKLCH, with downloadable configs for 14 editors and terminals." />
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='1' y2='0'%3E%3Cstop offset='0%25' stop-color='%23C0A3FF'/%3E%3Cstop offset='50%25' stop-color='%23EF93D9'/%3E%3Cstop offset='100%25' stop-color='%23FCA169'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='64' height='64' rx='14' fill='%23171615'/%3E%3Crect x='10' y='22' width='44' height='20' rx='10' fill='url(%23g)'/%3E%3C/svg%3E" />
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "WebPage",
+        "name": "Essence, an OKLCH dark and light color scheme for editors and terminals",
+        "url": "https://jaltez.github.io/essence/",
+        "description": "Warm graphite dark mode and warm paper light mode calibrated in OKLCH with WCAG AA and APCA contrast floors, with downloadable config files for 14 editors, terminals, and web tools.",
+        "inLanguage": "en",
+        "author": {
+          "@type": "Person",
+          "name": "Javier Altez",
+          "url": "https://javieraltez.com"
+        }
+      },
+      {
+        "@type": "SoftwareApplication",
+        "name": "Essence Color Scheme",
+        "url": "https://jaltez.github.io/essence/",
+        "downloadUrl": "https://github.com/jaltez/essence",
+        "applicationCategory": "DeveloperApplication",
+        "operatingSystem": "macOS, Linux, Windows",
+        "offers": {
+          "@type": "Offer",
+          "price": "0",
+          "priceCurrency": "USD"
+        },
+        "author": {
+          "@type": "Person",
+          "name": "Javier Altez",
+          "url": "https://javieraltez.com"
+        },
+        "featureList": [
+          "OKLCH-calibrated dark and light palettes",
+          "WCAG AA and APCA Lc >= 55 contrast floor",
+          "100 percent sRGB in-gamut tokens",
+          "Downloadable config files for VS Code, Neovim, Helix, Zed, Ghostty, Kitty, Alacritty, WezTerm, Windows Terminal, iTerm2, CSS, Tailwind CSS v4, and ka CLI"
+        ]
+      }
+    ]
+  }
+  </script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:ital,wght@0,400;0,500;0,600;1,400&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;0,6..72,600;1,6..72,400&display=swap" rel="stylesheet" />
+  <style>
+    /* =========================================================================
+       ESSENCE COLOR SCHEME: Dual-Polarity OKLCH-Calibrated Tokens
+       ========================================================================= */
+    :root {
+      /* Shared Warm Neutral Ramp (H 70 to 82 deg, C 0.002 to 0.010) */
+      --paper:    #FBF8F3;
+      --base-50:  #F2EEE8;
+      --base-100: #E7E2DC;
+      --base-200: #D3CFC8;
+      --base-300: #B6B2AC;
+      --base-400: #94908A;
+      --base-500: #746F6A;
+      --base-600: #57534F;
+      --base-700: #3C3935;
+      --base-800: #272523;
+      --base-850: #1F1E1C;
+      --base-900: #171615;
+      --base-950: #10100F;
+      --ink:      #090807;
+
+      --font-serif: 'Newsreader', Georgia, 'Times New Roman', serif;
+      --font-sans:  'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+      --font-mono:  'JetBrains Mono', ui-monospace, 'SFMono-Regular', Menlo, monospace;
+
+      --radius-sm: 4px;
+      --radius-md: 8px;
+      --radius-lg: 12px;
+      --max-w: 1120px;
+    }
+
+    /* ── ESSENCE DARK ── */
+    [data-theme="dark"] {
+      --bg:          #171615;
+      --bg-panel:    #10100F;
+      --bg-surface:  #1F1E1C;
+      --bg-code:     #1C1B1A;
+      --bg-hover:    #272523;
+      --bg-select:   #2B2636;
+      --bg-user:     #261E19;
+      --bg-err-tint: #2D1A1C;
+      --bg-ok-tint:  #1B2619;
+      --bg-warn-tint:#2A2416;
+      --bg-info-tint:#17222B;
+
+      --strong:      #F4F2EF;
+      --fg:          #E3E0DC;
+      --dim:         #C3BFB9;
+      --meta:        #A7A29C;
+      --faint:       #94908A;
+      --chip-fg:     #141312;
+
+      --border:       #3C3935;
+      --border-quiet: #272523;
+      --border-focus: #8A6FD0;
+      --rule:         #33302D;
+
+      /* 8-Hue Accent Wheel (L 0.752 to 0.845, C 0.108 to 0.148) */
+      --violet: #C0A3FF;
+      --pink:   #EF93D9;
+      --red:    #FE8589;
+      --orange: #FCA169;
+      --yellow: #ECC865;
+      --lime:   #9DD677;
+      --cyan:   #60D3E9;
+      --azure:  #7CBBFC;
+
+      --shadow: 0 12px 32px rgba(9, 8, 7, 0.55);
+    }
+
+    /* ── ESSENCE LIGHT ── */
+    [data-theme="light"] {
+      --bg:          #FBF8F3;
+      --bg-panel:    #F2EEE8;
+      --bg-surface:  #FFFFFF;
+      --bg-code:     #F3EFE9;
+      --bg-hover:    #EAE5DD;
+      --bg-select:   #EBE4F7;
+      --bg-user:     #F9EDE3;
+      --bg-err-tint: #FCECEE;
+      --bg-ok-tint:  #EEF5E8;
+      --bg-warn-tint:#FBF3DE;
+      --bg-info-tint:#E9F3FA;
+
+      --strong:      #11100E;
+      --fg:          #201E1C;
+      --dim:         #3C3935;
+      --meta:        #5D5954;
+      --faint:       #746F6A;
+      --chip-fg:     #FBF8F3;
+
+      --border:       #D3CFC8;
+      --border-quiet: #E7E2DC;
+      --border-focus: #6A43B0;
+      --rule:         #DDD8D0;
+
+      /* 8-Hue Accent Wheel (L 0.485 to 0.545, WCAG >= 4.7, APCA >= 70) */
+      --violet: #6A43B0;
+      --pink:   #9F337F;
+      --red:    #B12532;
+      --orange: #AE4F0C;
+      --yellow: #91680A;
+      --lime:   #417820;
+      --cyan:   #087485;
+      --azure:  #1063AE;
+
+      --shadow: 0 10px 28px rgba(32, 30, 28, 0.08);
+    }
+
+    /* ── Reset & Base ── */
+    *, *::before, *::after { box-sizing: border-box; }
+
+    html {
+      scroll-behavior: smooth;
+      background: var(--bg);
+      color: var(--fg);
+      font-family: var(--font-sans);
+      font-size: 16px;
+      line-height: 1.6;
+      -webkit-font-smoothing: antialiased;
+      text-rendering: optimizeLegibility;
+    }
+
+    body {
+      margin: 0;
+      background: var(--bg);
+      color: var(--fg);
+      transition: background-color 180ms ease, color 180ms ease;
+    }
+
+    a {
+      color: var(--azure);
+      text-decoration: underline;
+      text-decoration-thickness: 1px;
+      text-underline-offset: 3px;
+    }
+    a:hover { color: var(--cyan); }
+
+    :focus-visible {
+      outline: 2px solid var(--border-focus);
+      outline-offset: 2px;
+    }
+
+    .skip-link {
+      position: absolute;
+      left: -9999px;
+      top: 0.5rem;
+      background: var(--violet);
+      color: var(--chip-fg);
+      padding: 0.45rem 0.85rem;
+      border-radius: var(--radius-sm);
+      font-size: 0.85rem;
+      font-weight: 600;
+      text-decoration: none;
+      z-index: 200;
+    }
+    .skip-link:focus { left: 1rem; }
+
+    /* ── Top Navigation ── */
+    .topbar {
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      background: var(--bg-panel);
+      border-bottom: 1px solid var(--border-quiet);
+    }
+    .topbar-inner {
+      max-width: var(--max-w);
+      margin: 0 auto;
+      padding: 0.75rem 1.5rem;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1rem;
+      flex-wrap: wrap;
+    }
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 0.65rem;
+      text-decoration: none;
+      color: var(--strong);
+      font-family: var(--font-serif);
+      font-size: 1.25rem;
+      font-weight: 500;
+      letter-spacing: -0.01em;
+    }
+    .brand-mark {
+      width: 22px;
+      height: 10px;
+      border-radius: 99px;
+      background: linear-gradient(90deg, var(--violet), var(--pink), var(--orange));
+    }
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 1.25rem;
+      font-size: 0.875rem;
+    }
+    .nav-links a {
+      color: var(--meta);
+      text-decoration: none;
+    }
+    .nav-links a:hover { color: var(--strong); }
+
+    .topbar-actions {
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+    }
+    .gh-link {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 32px;
+      height: 32px;
+      border-radius: 999px;
+      color: var(--meta);
+      text-decoration: none;
+      border: 1px solid var(--border-quiet);
+      background: var(--bg);
+      transition: color 140ms ease, border-color 140ms ease;
+    }
+    .gh-link:hover {
+      color: var(--strong);
+      border-color: var(--border);
+    }
+
+    .mode-switcher {
+      display: inline-flex;
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: 999px;
+      padding: 2px;
+      gap: 2px;
+    }
+    .mode-btn {
+      appearance: none;
+      border: none;
+      background: transparent;
+      color: var(--meta);
+      font-family: var(--font-sans);
+      font-size: 0.8rem;
+      font-weight: 500;
+      padding: 0.3rem 0.85rem;
+      border-radius: 999px;
+      cursor: pointer;
+      transition: background-color 140ms ease, color 140ms ease;
+    }
+    .mode-btn:hover { color: var(--strong); }
+    .mode-btn[aria-pressed="true"] {
+      background: var(--violet);
+      color: var(--chip-fg);
+    }
+
+    /* ── Main Container ── */
+    main {
+      max-width: var(--max-w);
+      margin: 0 auto;
+      padding: 0 1.5rem 5rem;
+    }
+
+    section {
+      padding: 4.25rem 0 0;
+    }
+
+    .section-head {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 1rem;
+      flex-wrap: wrap;
+      padding-bottom: 0.9rem;
+      border-bottom: 1px solid var(--rule);
+      margin-bottom: 2rem;
+    }
+    .section-head h2 {
+      margin: 0;
+      font-family: var(--font-serif);
+      font-weight: 500;
+      font-size: 1.85rem;
+      letter-spacing: -0.02em;
+      color: var(--strong);
+    }
+    .section-head p {
+      margin: 0;
+      color: var(--meta);
+      font-size: 0.92rem;
+      max-width: 56ch;
+    }
+
+    /* ── Hero ── */
+    .hero {
+      padding: 4.5rem 0 2rem;
+    }
+    .hero-grid {
+      display: grid;
+      grid-template-columns: 1.35fr 1fr;
+      gap: 3rem;
+      align-items: end;
+    }
+    .hero h1 {
+      margin: 0 0 1rem;
+      font-family: var(--font-serif);
+      font-weight: 500;
+      font-size: clamp(2.9rem, 6vw, 4.5rem);
+      line-height: 1.03;
+      letter-spacing: -0.03em;
+      color: var(--strong);
+    }
+    .hero-lead {
+      margin: 0 0 1.5rem;
+      font-family: var(--font-serif);
+      font-size: 1.25rem;
+      line-height: 1.55;
+      color: var(--dim);
+      max-width: 52ch;
+    }
+    .hero-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.7rem;
+      align-items: center;
+    }
+    .hero-meta {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 1rem 1.5rem;
+      border-left: 2px solid var(--rule);
+      padding-left: 1.5rem;
+      font-size: 0.875rem;
+    }
+    .hero-meta dt {
+      color: var(--faint);
+      font-size: 0.8rem;
+      margin-bottom: 0.15rem;
+    }
+    .hero-meta dd {
+      margin: 0;
+      color: var(--strong);
+      font-weight: 500;
+    }
+
+    /* Interactive Chromatic Ribbon */
+    .ribbon {
+      margin-top: 2.75rem;
+      display: grid;
+      grid-template-columns: repeat(8, 1fr);
+      border-radius: var(--radius-md);
+      overflow: hidden;
+      border: 1px solid var(--border-quiet);
+    }
+    .ribbon-swatch {
+      height: 86px;
+      padding: 0.65rem 0.75rem;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      cursor: pointer;
+      border: none;
+      text-align: left;
+      font-family: var(--font-mono);
+      font-size: 0.72rem;
+      color: var(--chip-fg);
+      transition: filter 140ms ease;
+    }
+    .ribbon-swatch:hover { filter: brightness(1.06); }
+    .ribbon-swatch span:first-child { font-family: var(--font-sans); font-weight: 600; font-size: 0.78rem; }
+
+    /* ── Neutral Scale ── */
+    .neutral-strip {
+      display: grid;
+      grid-template-columns: repeat(14, 1fr);
+      border-radius: var(--radius-md);
+      overflow: hidden;
+      border: 1px solid var(--border);
+      margin-bottom: 2rem;
+    }
+    .neutral-cell {
+      height: 76px;
+      padding: 0.45rem 0.3rem;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      align-items: center;
+      cursor: pointer;
+      border: none;
+      font-family: var(--font-mono);
+      font-size: 0.64rem;
+      transition: transform 120ms ease;
+    }
+    .neutral-cell:hover { transform: scaleY(1.06); z-index: 2; }
+    .neutral-cell .n-name { font-family: var(--font-sans); font-weight: 500; font-size: 0.66rem; }
+
+    /* ── Accent Grid ── */
+    .swatch-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 1rem;
+    }
+    .swatch-card {
+      background: var(--bg-surface);
+      border: 1px solid var(--border-quiet);
+      border-radius: var(--radius-md);
+      overflow: hidden;
+      cursor: pointer;
+      text-align: left;
+      padding: 0;
+      color: inherit;
+      font-family: inherit;
+      transition: border-color 140ms ease;
+    }
+    .swatch-card:hover { border-color: var(--border); }
+    .swatch-color {
+      height: 76px;
+      padding: 0.7rem 0.85rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-end;
+      color: var(--chip-fg);
+      font-family: var(--font-mono);
+      font-size: 0.78rem;
+      font-weight: 600;
+    }
+    .swatch-body { padding: 0.85rem 0.95rem 0.95rem; }
+    .swatch-title {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      margin-bottom: 0.25rem;
+    }
+    .swatch-title strong { color: var(--strong); font-size: 0.93rem; font-weight: 600; }
+    .swatch-role { font-size: 0.76rem; color: var(--meta); font-family: var(--font-mono); }
+    .swatch-metrics {
+      display: flex;
+      justify-content: space-between;
+      font-family: var(--font-mono);
+      font-size: 0.72rem;
+      color: var(--faint);
+      margin-top: 0.5rem;
+      padding-top: 0.5rem;
+      border-top: 1px solid var(--border-quiet);
+    }
+
+    /* ── Two-Column Text & Surfaces ── */
+    .two-col {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 1.5rem;
+      margin-top: 1.75rem;
+    }
+    .surface-box {
+      background: var(--bg-surface);
+      border: 1px solid var(--border-quiet);
+      border-radius: var(--radius-md);
+      padding: 1.35rem 1.5rem;
+    }
+    .surface-box h3 {
+      margin: 0 0 1rem;
+      font-size: 0.95rem;
+      font-weight: 600;
+      color: var(--strong);
+    }
+    .text-tier-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      padding: 0.45rem 0;
+      border-bottom: 1px solid var(--border-quiet);
+      font-size: 0.9rem;
+    }
+    .text-tier-row:last-child { border-bottom: none; }
+    .text-tier-row code {
+      font-family: var(--font-mono);
+      font-size: 0.75rem;
+      color: var(--faint);
+    }
+    .surface-swatches {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 0.55rem;
+    }
+    .surf-tile {
+      border: 1px solid var(--border-quiet);
+      border-radius: var(--radius-sm);
+      padding: 0.55rem 0.75rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      font-size: 0.8rem;
+      cursor: pointer;
+    }
+    .surf-tile code { font-family: var(--font-mono); font-size: 0.72rem; color: var(--meta); }
+
+    /* ── Live Config Generator ── */
+    .gen-shell {
+      background: var(--bg-surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      overflow: hidden;
+      box-shadow: var(--shadow);
+    }
+    .gen-controls {
+      background: var(--bg-panel);
+      border-bottom: 1px solid var(--border-quiet);
+      padding: 1.15rem 1.35rem;
+      display: flex;
+      flex-direction: column;
+      gap: 0.95rem;
+    }
+    .gen-cats {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1rem;
+      flex-wrap: wrap;
+    }
+    .cat-tabs {
+      display: inline-flex;
+      gap: 0.35rem;
+      flex-wrap: wrap;
+    }
+    .cat-btn {
+      appearance: none;
+      background: transparent;
+      border: 1px solid transparent;
+      color: var(--meta);
+      font-family: var(--font-sans);
+      font-size: 0.82rem;
+      font-weight: 500;
+      padding: 0.35rem 0.75rem;
+      border-radius: var(--radius-sm);
+      cursor: pointer;
+    }
+    .cat-btn:hover { color: var(--strong); }
+    .cat-btn[aria-selected="true"] {
+      background: var(--bg-surface);
+      border-color: var(--border);
+      color: var(--strong);
+    }
+    .app-pills {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.45rem;
+    }
+    .app-btn {
+      appearance: none;
+      background: var(--bg);
+      border: 1px solid var(--border-quiet);
+      color: var(--dim);
+      font-family: var(--font-mono);
+      font-size: 0.78rem;
+      padding: 0.38rem 0.75rem;
+      border-radius: var(--radius-sm);
+      cursor: pointer;
+      transition: border-color 120ms ease, color 120ms ease, background-color 120ms ease;
+    }
+    .app-btn:hover { border-color: var(--border); color: var(--strong); }
+    .app-btn[aria-pressed="true"] {
+      background: var(--bg-select);
+      border-color: var(--violet);
+      color: var(--violet);
+      font-weight: 500;
+    }
+
+    .gen-toolbar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1rem;
+      flex-wrap: wrap;
+      padding: 0.75rem 1.35rem;
+      background: var(--bg-code);
+      border-bottom: 1px solid var(--border-quiet);
+    }
+    .gen-file-info {
+      display: flex;
+      flex-direction: column;
+      gap: 0.15rem;
+    }
+    .gen-filename {
+      font-family: var(--font-mono);
+      font-size: 0.84rem;
+      font-weight: 600;
+      color: var(--strong);
+    }
+    .gen-hint {
+      font-family: var(--font-mono);
+      font-size: 0.73rem;
+      color: var(--faint);
+    }
+    .gen-actions {
+      display: flex;
+      gap: 0.55rem;
+      align-items: center;
+    }
+    .gen-output {
+      margin: 0;
+      padding: 1.25rem 1.35rem;
+      background: var(--bg-code);
+      color: var(--fg);
+      font-family: var(--font-mono);
+      font-size: 0.8rem;
+      line-height: 1.6;
+      max-height: 440px;
+      overflow: auto;
+      tab-size: 2;
+    }
+
+    /* ── Buttons ── */
+    .btn {
+      appearance: none;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.4rem;
+      text-decoration: none;
+      font-family: var(--font-sans);
+      font-size: 0.85rem;
+      font-weight: 500;
+      padding: 0.48rem 0.92rem;
+      border-radius: var(--radius-sm);
+      border: 1px solid transparent;
+      cursor: pointer;
+      transition: filter 120ms ease, background-color 120ms ease;
+    }
+    .btn:hover { filter: brightness(1.06); }
+    .btn-primary { background: var(--violet); color: var(--chip-fg); }
+    .btn-secondary { background: var(--bg); color: var(--strong); border-color: var(--border); }
+    .btn-ghost { background: transparent; color: var(--dim); }
+    .btn-ghost:hover { background: var(--bg-hover); color: var(--strong); }
+    .btn-danger { background: var(--red); color: var(--chip-fg); }
+
+    /* ── Prose & UI Samples ── */
+    .editorial-grid {
+      display: grid;
+      grid-template-columns: 1.15fr 1fr;
+      gap: 2.25rem;
+      align-items: start;
+    }
+    .prose-sample {
+      background: var(--bg-surface);
+      border: 1px solid var(--border-quiet);
+      border-radius: var(--radius-md);
+      padding: 2rem 2.25rem;
+    }
+    .prose-sample h3 {
+      margin: 0 0 0.75rem;
+      font-family: var(--font-serif);
+      font-size: 1.65rem;
+      font-weight: 500;
+      line-height: 1.25;
+      color: var(--violet);
+    }
+    .prose-sample p {
+      margin: 0 0 1rem;
+      font-family: var(--font-serif);
+      font-size: 1.08rem;
+      line-height: 1.72;
+      color: var(--fg);
+      max-width: 62ch;
+    }
+    .prose-sample strong { color: var(--strong); font-weight: 600; }
+    .prose-sample code {
+      font-family: var(--font-mono);
+      font-size: 0.84em;
+      background: var(--bg-code);
+      color: var(--orange);
+      padding: 0.12em 0.38em;
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--border-quiet);
+    }
+    .prose-sample blockquote {
+      margin: 1.25rem 0;
+      padding: 0.35rem 0 0.35rem 1.1rem;
+      border-left: 3px solid var(--pink);
+      color: var(--meta);
+      font-style: italic;
+      font-family: var(--font-serif);
+      font-size: 1.02rem;
+    }
+    .prose-footnote {
+      margin-top: 1.25rem;
+      padding-top: 0.85rem;
+      border-top: 1px solid var(--rule);
+      font-size: 0.82rem;
+      color: var(--faint);
+    }
+
+    .ui-stack { display: flex; flex-direction: column; gap: 1.2rem; }
+    .ui-panel {
+      background: var(--bg-surface);
+      border: 1px solid var(--border-quiet);
+      border-radius: var(--radius-md);
+      padding: 1.2rem 1.35rem;
+    }
+    .ui-panel-title {
+      font-size: 0.82rem;
+      font-weight: 600;
+      color: var(--meta);
+      margin: 0 0 0.85rem;
+    }
+    .btn-row { display: flex; flex-wrap: wrap; gap: 0.55rem; }
+    .pill-row { display: flex; flex-wrap: wrap; gap: 0.5rem; }
+    .pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.35rem;
+      font-family: var(--font-mono);
+      font-size: 0.74rem;
+      font-weight: 500;
+      padding: 0.24rem 0.62rem;
+      border-radius: 999px;
+      border: 1px solid transparent;
+    }
+    .pill-dot { width: 6px; height: 6px; border-radius: 50%; background: currentColor; }
+    .pill-ok     { background: var(--bg-ok-tint);   color: var(--lime);   border-color: color-mix(in srgb, var(--lime) 28%, transparent); }
+    .pill-tool   { background: var(--bg-info-tint); color: var(--cyan);   border-color: color-mix(in srgb, var(--cyan) 28%, transparent); }
+    .pill-user   { background: var(--bg-user);      color: var(--orange); border-color: color-mix(in srgb, var(--orange) 28%, transparent); }
+    .pill-violet { background: var(--bg-select);    color: var(--violet); border-color: color-mix(in srgb, var(--violet) 28%, transparent); }
+    .pill-err    { background: var(--bg-err-tint);  color: var(--red);    border-color: color-mix(in srgb, var(--red) 28%, transparent); }
+    .pill-warn   { background: var(--bg-warn-tint); color: var(--yellow); border-color: color-mix(in srgb, var(--yellow) 28%, transparent); }
+
+    .field-group { display: grid; grid-template-columns: 1fr auto; gap: 0.6rem; }
+    .input {
+      background: var(--bg);
+      color: var(--strong);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-sm);
+      padding: 0.5rem 0.75rem;
+      font-family: var(--font-sans);
+      font-size: 0.88rem;
+      width: 100%;
+    }
+    .input::placeholder { color: var(--faint); }
+    .input:focus {
+      outline: none;
+      border-color: var(--border-focus);
+      box-shadow: 0 0 0 3px color-mix(in srgb, var(--violet) 20%, transparent);
+    }
+
+    .alert-stack { display: flex; flex-direction: column; gap: 0.6rem; }
+    .alert {
+      padding: 0.68rem 0.9rem;
+      border-radius: var(--radius-sm);
+      border-left: 3px solid;
+      font-size: 0.85rem;
+      display: flex;
+      gap: 0.6rem;
+      align-items: baseline;
+    }
+    .alert strong { font-weight: 600; }
+    .alert-ok   { background: var(--bg-ok-tint);   border-color: var(--lime);   color: var(--fg); }
+    .alert-ok strong { color: var(--lime); }
+    .alert-warn { background: var(--bg-warn-tint); border-color: var(--yellow); color: var(--fg); }
+    .alert-warn strong { color: var(--yellow); }
+    .alert-err  { background: var(--bg-err-tint);  border-color: var(--red);    color: var(--fg); }
+    .alert-err strong { color: var(--red); }
+
+    /* ── Code and Syntax ── */
+    .code-shell {
+      background: var(--bg-code);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      overflow: hidden;
+      box-shadow: var(--shadow);
+    }
+    .code-tabs {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      background: var(--bg-panel);
+      border-bottom: 1px solid var(--border-quiet);
+      padding: 0 0.75rem;
+      overflow-x: auto;
+    }
+    .tab-list { display: flex; gap: 0.25rem; }
+    .tab-btn {
+      appearance: none;
+      background: transparent;
+      border: none;
+      border-bottom: 2px solid transparent;
+      color: var(--meta);
+      font-family: var(--font-mono);
+      font-size: 0.78rem;
+      padding: 0.7rem 0.85rem;
+      cursor: pointer;
+    }
+    .tab-btn:hover { color: var(--strong); }
+    .tab-btn[aria-selected="true"] {
+      color: var(--violet);
+      border-bottom-color: var(--violet);
+    }
+    .code-pane {
+      display: none;
+      margin: 0;
+      padding: 1.35rem 1.5rem;
+      overflow-x: auto;
+      font-family: var(--font-mono);
+      font-size: 0.84rem;
+      line-height: 1.65;
+      color: var(--fg);
+      tab-size: 2;
+    }
+    .code-pane.active { display: block; }
+
+    .tok-comment { color: var(--faint); font-style: italic; }
+    .tok-kw      { color: var(--violet); font-weight: 500; }
+    .tok-fn      { color: var(--cyan); }
+    .tok-type    { color: var(--azure); }
+    .tok-str     { color: var(--lime); }
+    .tok-num     { color: var(--orange); }
+    .tok-op      { color: var(--pink); }
+    .tok-attr    { color: var(--yellow); }
+    .tok-err     { color: var(--red); }
+    .tok-punct   { color: var(--meta); }
+    .tok-diff-add { background: var(--bg-ok-tint); color: var(--lime); display: inline-block; width: 100%; }
+    .tok-diff-del { background: var(--bg-err-tint); color: var(--red); display: inline-block; width: 100%; }
+    .tok-diff-hdr { color: var(--violet); font-weight: 600; }
+
+    /* ── Terminal & ANSI ── */
+    .term-grid {
+      display: grid;
+      grid-template-columns: 1.35fr 1fr;
+      gap: 1.5rem;
+      align-items: start;
+    }
+    .terminal {
+      background: var(--bg-panel);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      overflow: hidden;
+      font-family: var(--font-mono);
+      font-size: 0.81rem;
+      line-height: 1.6;
+    }
+    .term-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 0.55rem 0.9rem;
+      background: var(--bg-surface);
+      border-bottom: 1px solid var(--border-quiet);
+      color: var(--meta);
+      font-size: 0.74rem;
+    }
+    .term-dots { display: flex; gap: 6px; }
+    .term-dot { width: 9px; height: 9px; border-radius: 50%; }
+    .term-body {
+      padding: 1.1rem 1.25rem;
+      white-space: pre-wrap;
+      color: var(--fg);
+    }
+    .t-user {
+      background: var(--bg-user);
+      border-left: 2px solid var(--orange);
+      padding: 0.35rem 0.7rem;
+      margin: 0.5rem 0;
+      display: block;
+    }
+    .ansi-panel {
+      background: var(--bg-surface);
+      border: 1px solid var(--border-quiet);
+      border-radius: var(--radius-md);
+      padding: 1.25rem;
+    }
+    .ansi-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 0.55rem;
+      margin-top: 0.75rem;
+    }
+    .ansi-chip {
+      border-radius: var(--radius-sm);
+      padding: 0.55rem 0.5rem;
+      font-family: var(--font-mono);
+      font-size: 0.7rem;
+      display: flex;
+      flex-direction: column;
+      gap: 0.15rem;
+      border: 1px solid rgba(128,128,128,0.2);
+      cursor: pointer;
+    }
+
+    /* ── Principles ── */
+    .theory-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 1.5rem;
+    }
+    .theory-card {
+      border-top: 2px solid var(--rule);
+      padding-top: 1.1rem;
+    }
+    .theory-card h3 {
+      margin: 0 0 0.5rem;
+      font-family: var(--font-serif);
+      font-size: 1.2rem;
+      font-weight: 500;
+      color: var(--strong);
+    }
+    .theory-card p {
+      margin: 0;
+      font-size: 0.9rem;
+      line-height: 1.65;
+      color: var(--dim);
+    }
+
+    /* ── Footer ── */
+    footer {
+      max-width: var(--max-w);
+      margin: 0 auto;
+      padding: 2rem 1.5rem 3.5rem;
+      border-top: 1px solid var(--rule);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 1rem;
+      font-size: 0.84rem;
+      color: var(--faint);
+    }
+
+    /* ── Toast ── */
+    .toast {
+      position: fixed;
+      bottom: 1.5rem;
+      right: 1.5rem;
+      background: var(--strong);
+      color: var(--bg);
+      padding: 0.55rem 1rem;
+      border-radius: var(--radius-sm);
+      font-family: var(--font-mono);
+      font-size: 0.8rem;
+      font-weight: 500;
+      opacity: 0;
+      transform: translateY(8px);
+      pointer-events: none;
+      transition: opacity 150ms ease, transform 150ms ease;
+      z-index: 100;
+    }
+    .toast.show { opacity: 1; transform: translateY(0); }
+
+    /* ── Responsive ── */
+    @media (max-width: 900px) {
+      .hero-grid, .editorial-grid, .term-grid, .two-col { grid-template-columns: 1fr; }
+      .hero-meta { border-left: none; padding-left: 0; border-top: 1px solid var(--rule); padding-top: 1.25rem; }
+      .swatch-grid { grid-template-columns: repeat(2, 1fr); }
+      .theory-grid { grid-template-columns: 1fr; }
+      .neutral-strip { grid-template-columns: repeat(7, 1fr); }
+      .ribbon { grid-template-columns: repeat(4, 1fr); }
+    }
+    @media (max-width: 520px) {
+      .swatch-grid { grid-template-columns: 1fr; }
+      .nav-links { display: none; }
+    }
+  </style>
+</head>
+<body>
+  <a class="skip-link" href="#main-content">Skip to content</a>
+  <header class="topbar">
+    <div class="topbar-inner">
+      <a class="brand" href="#">
+        <span class="brand-mark" aria-hidden="true"></span>
+        Essence
+      </a>
+      <nav class="nav-links" aria-label="Sections">
+        <a href="#palette">Palette</a>
+        <a href="#configs">Configs</a>
+        <a href="#samples">Prose and UI</a>
+        <a href="#syntax">Syntax</a>
+        <a href="#terminal">Terminal</a>
+        <a href="#principles">Color science</a>
+      </nav>
+      <div class="topbar-actions">
+        <a class="gh-link" href="https://github.com/jaltez/essence" target="_blank" rel="noopener noreferrer" aria-label="Essence on GitHub" title="Essence on GitHub">
+          <svg width="17" height="17" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+            <path d="M12 0.5C5.65 0.5 0.5 5.65 0.5 12c0 5.08 3.29 9.39 7.86 10.91.58.11.79-.25.79-.56 0-.28-.01-1.02-.02-2-3.2.7-3.87-1.54-3.87-1.54-.52-1.33-1.28-1.69-1.28-1.69-1.05-.72.08-.7.08-.7 1.16.08 1.77 1.19 1.77 1.19 1.03 1.76 2.7 1.25 3.36.96.1-.75.4-1.25.73-1.54-2.55-.29-5.24-1.28-5.24-5.69 0-1.26.45-2.29 1.19-3.09-.12-.29-.52-1.46.11-3.05 0 0 .97-.31 3.18 1.18.92-.26 1.91-.38 2.89-.39.98 0 1.97.13 2.89.39 2.21-1.49 3.18-1.18 3.18-1.18.63 1.59.23 2.76.11 3.05.74.8 1.19 1.83 1.19 3.09 0 4.42-2.69 5.39-5.26 5.68.41.36.78 1.06.78 2.14 0 1.55-.01 2.8-.01 3.18 0 .31.21.68.8.56 4.56-1.52 7.85-5.83 7.85-10.91C23.5 5.65 18.35 0.5 12 0.5z"/>
+          </svg>
+        </a>
+        <div class="mode-switcher" role="group" aria-label="Color theme polarity">
+          <button class="mode-btn" data-set-theme="dark" aria-pressed="true">Dark</button>
+          <button class="mode-btn" data-set-theme="light" aria-pressed="false">Light</button>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <main id="main-content">
+    <!-- HERO -->
+    <section class="hero" aria-labelledby="hero-title">
+      <div class="hero-grid">
+        <div>
+          <h1 id="hero-title">Essence</h1>
+          <p class="hero-lead">
+            A warm graphite and warm paper color scheme calibrated in OKLCH for
+            code editors and terminals. Get ready-to-use dark and light configs
+            for 14 apps below.
+          </p>
+          <div class="hero-actions">
+            <a class="btn btn-primary" href="#configs">Get app configs</a>
+            <a class="btn btn-secondary" href="#palette">Inspect palette</a>
+          </div>
+        </div>
+        <dl class="hero-meta">
+          <div>
+            <dt>Polarities</dt>
+            <dd>Dark and light</dd>
+          </div>
+          <div>
+            <dt>Color space</dt>
+            <dd>OKLCH in sRGB gamut</dd>
+          </div>
+          <div>
+            <dt>Contrast floor</dt>
+            <dd>WCAG AA and APCA |Lc| &ge; 55</dd>
+          </div>
+          <div>
+            <dt>Neutral hue</dt>
+            <dd>Warm stone, 70 to 82&deg;</dd>
+          </div>
+        </dl>
+      </div>
+
+      <div class="ribbon" id="hero-ribbon" aria-label="Eight accent hues"></div>
+    </section>
+
+    <!-- SECTION 1: PALETTE -->
+    <section id="palette" aria-labelledby="palette-title">
+      <div class="section-head">
+        <h2 id="palette-title">Essence color palette</h2>
+        <p>Click any swatch to copy its hex value. Press <strong>T</strong> to switch between dark and light.</p>
+      </div>
+
+      <div class="neutral-strip" id="neutral-strip" aria-label="Warm neutral ramp from paper to ink"></div>
+      <div class="swatch-grid" id="accent-grid"></div>
+
+      <div class="two-col">
+        <div class="surface-box">
+          <h3>Text hierarchy</h3>
+          <div class="text-tier-row">
+            <span style="color: var(--strong); font-weight: 600;">Strong. Headlines, bold prose, and active selection.</span>
+            <code id="hex-strong"></code>
+          </div>
+          <div class="text-tier-row">
+            <span style="color: var(--fg);">Primary. Body prose and default code ink.</span>
+            <code id="hex-fg"></code>
+          </div>
+          <div class="text-tier-row">
+            <span style="color: var(--dim);">Dim. Secondary cards, output panes, and sub-labels.</span>
+            <code id="hex-dim"></code>
+          </div>
+          <div class="text-tier-row">
+            <span style="color: var(--meta);">Meta. Labels, timestamps, and blockquotes.</span>
+            <code id="hex-meta"></code>
+          </div>
+          <div class="text-tier-row">
+            <span style="color: var(--faint);">Faint. Code comments and lowest readable tier.</span>
+            <code id="hex-faint"></code>
+          </div>
+        </div>
+
+        <div class="surface-box">
+          <h3>Backgrounds and semantic tints</h3>
+          <div class="surface-swatches" id="surface-swatches"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 2: APP CONFIGS -->
+    <section id="configs" aria-labelledby="configs-title">
+      <div class="section-head">
+        <h2 id="configs-title">Color scheme configs for editors and terminals</h2>
+        <p>Copy or download configuration files for VS Code, Neovim, Helix, Zed, Ghostty, Kitty, Alacritty, WezTerm, Windows Terminal, iTerm2, CSS, Tailwind, and ka.</p>
+      </div>
+
+      <div class="gen-shell">
+        <div class="gen-controls">
+          <div class="gen-cats">
+            <div class="cat-tabs" role="tablist" aria-label="Application categories">
+              <button class="cat-btn" role="tab" aria-selected="true" data-cat="editors">Editors and IDEs</button>
+              <button class="cat-btn" role="tab" aria-selected="false" data-cat="terminals">Terminals</button>
+              <button class="cat-btn" role="tab" aria-selected="false" data-cat="web">Web and CLI</button>
+            </div>
+            <span style="font-family: var(--font-mono); font-size: 0.76rem; color: var(--meta);" id="gen-polarity-badge"></span>
+          </div>
+          <div class="app-pills" id="app-pills" role="group" aria-label="Target applications"></div>
+        </div>
+
+        <div class="gen-toolbar">
+          <div class="gen-file-info">
+            <span class="gen-filename" id="gen-filename"></span>
+            <span class="gen-hint" id="gen-hint"></span>
+          </div>
+          <div class="gen-actions">
+            <a class="btn btn-ghost" id="gen-raw-link" href="#" target="_blank" rel="noopener noreferrer">Raw file</a>
+            <button class="btn btn-secondary" type="button" id="gen-copy-btn">Copy config</button>
+            <button class="btn btn-primary" type="button" id="gen-dl-btn">Download file</button>
+          </div>
+        </div>
+
+        <pre class="gen-output"><code id="gen-code"></code></pre>
+      </div>
+    </section>
+
+    <!-- SECTION 3: PROSE & UI SAMPLES -->
+    <section id="samples" aria-labelledby="samples-title">
+      <div class="section-head">
+        <h2 id="samples-title">Prose and interface contrast</h2>
+        <p>Reading samples and interface controls in both dark and light modes.</p>
+      </div>
+
+      <div class="editorial-grid">
+        <article class="prose-sample">
+          <h3>Warm backgrounds and controlled contrast</h3>
+          <p>
+            Pure white text on pure black increases light scatter inside the eye.
+            Readers with astigmatism see bright halos around thin glyphs, and high
+            chroma accents look brighter than their measured luminance under the
+            Helmholtz-Kohlrausch effect.
+          </p>
+          <p>
+            Essence uses warm graphite <code>#171615</code> for dark mode and warm
+            paper <code>#FBF8F3</code> for light mode. Eight accents sit at spaced
+            hue angles so neighboring tokens stay distinct.
+          </p>
+          <blockquote>
+            "Primary text uses brightness for emphasis, while borders, rules, and
+            type weight separate sections."
+          </blockquote>
+          <p>
+            See the <a href="#principles">color science section</a> for the OKLCH
+            lightness bands used across yellow, lime, red, and violet.
+          </p>
+          <div class="prose-footnote">
+            Primary prose reaches APCA |Lc| 87 in dark mode and 99 in light mode.
+            Comments stay between |Lc| 42 and 70.
+          </div>
+        </article>
+
+        <div class="ui-stack">
+          <div class="ui-panel">
+            <div class="ui-panel-title">Actions</div>
+            <div class="btn-row">
+              <button class="btn btn-primary" type="button">Save changes</button>
+              <button class="btn btn-secondary" type="button">Export JSON</button>
+              <button class="btn btn-ghost" type="button">Cancel</button>
+              <button class="btn btn-danger" type="button">Delete token</button>
+            </div>
+          </div>
+
+          <div class="ui-panel">
+            <div class="ui-panel-title">Status pills</div>
+            <div class="pill-row">
+              <span class="pill pill-ok"><span class="pill-dot"></span>Healthy</span>
+              <span class="pill pill-tool"><span class="pill-dot"></span>Running</span>
+              <span class="pill pill-user"><span class="pill-dot"></span>Interactive</span>
+              <span class="pill pill-violet"><span class="pill-dot"></span>Readonly</span>
+              <span class="pill pill-warn"><span class="pill-dot"></span>Degraded</span>
+              <span class="pill pill-err"><span class="pill-dot"></span>Blocked</span>
+            </div>
+          </div>
+
+          <div class="ui-panel">
+            <div class="ui-panel-title">Input and focus ring</div>
+            <div class="field-group">
+              <input class="input" type="text" placeholder="Search tokens such as violet or bg-code" aria-label="Search tokens" />
+              <button class="btn btn-secondary" type="button">Filter</button>
+            </div>
+          </div>
+
+          <div class="alert-stack">
+            <div class="alert alert-ok">
+              <strong>Verified.</strong>
+              <span>All eight accent hues clear WCAG AA and stay inside the sRGB gamut.</span>
+            </div>
+            <div class="alert alert-warn">
+              <strong>Light mode yellow.</strong>
+              <span>Yellow shifts toward ochre on paper so warnings keep a 4.73:1 ratio.</span>
+            </div>
+            <div class="alert alert-err">
+              <strong>Comment contrast.</strong>
+              <span>Place faint comment ink on neutral backgrounds, not tinted fills.</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 4: SYNTAX HIGHLIGHTING -->
+    <section id="syntax" aria-labelledby="syntax-title">
+      <div class="section-head">
+        <h2 id="syntax-title">Syntax highlighting preview</h2>
+        <p>Token mapping across Rust, TypeScript, Python, and unified diffs.</p>
+      </div>
+
+      <div class="code-shell">
+        <div class="code-tabs" role="tablist" aria-label="Code samples">
+          <div class="tab-list">
+            <button class="tab-btn" role="tab" aria-selected="true" data-tab="rust">palette.rs</button>
+            <button class="tab-btn" role="tab" aria-selected="false" data-tab="ts">contrast.ts</button>
+            <button class="tab-btn" role="tab" aria-selected="false" data-tab="py">oklch.py</button>
+            <button class="tab-btn" role="tab" aria-selected="false" data-tab="diff">changes.diff</button>
+          </div>
+        </div>
+
+        <pre class="code-pane active" data-pane="rust"><code><span class="tok-comment">//! Perceptually uniform swatch verification.</span>
+<span class="tok-kw">pub struct</span> <span class="tok-type">Swatch</span> <span class="tok-punct">{</span>
+  <span class="tok-kw">pub</span> name<span class="tok-punct">:</span> <span class="tok-op">&amp;</span><span class="tok-attr">'static</span> <span class="tok-type">str</span><span class="tok-punct">,</span>
+  <span class="tok-kw">pub</span> rgb<span class="tok-punct">:</span> <span class="tok-punct">(</span><span class="tok-type">u8</span><span class="tok-punct">,</span> <span class="tok-type">u8</span><span class="tok-punct">,</span> <span class="tok-type">u8</span><span class="tok-punct">),</span>
+  <span class="tok-kw">pub</span> min_lc<span class="tok-punct">:</span> <span class="tok-type">f64</span><span class="tok-punct">,</span>
+<span class="tok-punct">}</span>
+
+<span class="tok-attr">#[inline]</span>
+<span class="tok-kw">pub fn</span> <span class="tok-fn">passes_floor</span><span class="tok-punct">(</span>swatch<span class="tok-punct">:</span> <span class="tok-op">&amp;</span><span class="tok-type">Swatch</span><span class="tok-punct">,</span> measured<span class="tok-punct">:</span> <span class="tok-type">f64</span><span class="tok-punct">)</span> <span class="tok-op">-&gt;</span> <span class="tok-type">bool</span> <span class="tok-punct">{</span>
+  <span class="tok-kw">let</span> label <span class="tok-op">=</span> <span class="tok-str">"apca-w3"</span><span class="tok-punct">;</span>
+  measured<span class="tok-punct">.</span><span class="tok-fn">abs</span><span class="tok-punct">()</span> <span class="tok-op">&gt;=</span> swatch<span class="tok-punct">.</span>min_lc <span class="tok-op">&amp;&amp;</span> <span class="tok-op">!</span>label<span class="tok-punct">.</span><span class="tok-fn">is_empty</span><span class="tok-punct">()</span>
+<span class="tok-punct">}</span></code></pre>
+
+        <pre class="code-pane" data-pane="ts"><code><span class="tok-comment">// Compute WCAG 2.1 relative luminance and contrast ratio</span>
+<span class="tok-kw">export type</span> <span class="tok-type">RGB</span> <span class="tok-op">=</span> <span class="tok-kw">readonly</span> <span class="tok-punct">[</span><span class="tok-type">number</span><span class="tok-punct">,</span> <span class="tok-type">number</span><span class="tok-punct">,</span> <span class="tok-type">number</span><span class="tok-punct">];</span>
+
+<span class="tok-kw">const</span> <span class="tok-fn">linearize</span> <span class="tok-op">=</span> <span class="tok-punct">(</span>c<span class="tok-punct">:</span> <span class="tok-type">number</span><span class="tok-punct">):</span> <span class="tok-type">number</span> <span class="tok-op">=&gt;</span> <span class="tok-punct">{</span>
+  <span class="tok-kw">const</span> s <span class="tok-op">=</span> c <span class="tok-op">/</span> <span class="tok-num">255</span><span class="tok-punct">;</span>
+  <span class="tok-kw">return</span> s <span class="tok-op">&lt;=</span> <span class="tok-num">0.04045</span> <span class="tok-op">?</span> s <span class="tok-op">/</span> <span class="tok-num">12.92</span> <span class="tok-op">:</span> <span class="tok-type">Math</span><span class="tok-punct">.</span><span class="tok-fn">pow</span><span class="tok-punct">((</span>s <span class="tok-op">+</span> <span class="tok-num">0.055</span><span class="tok-punct">)</span> <span class="tok-op">/</span> <span class="tok-num">1.055</span><span class="tok-punct">,</span> <span class="tok-num">2.4</span><span class="tok-punct">);</span>
+<span class="tok-punct">};</span>
+
+<span class="tok-kw">export function</span> <span class="tok-fn">contrastRatio</span><span class="tok-punct">(</span>fg<span class="tok-punct">:</span> <span class="tok-type">RGB</span><span class="tok-punct">,</span> bg<span class="tok-punct">:</span> <span class="tok-type">RGB</span><span class="tok-punct">):</span> <span class="tok-type">number</span> <span class="tok-punct">{</span>
+  <span class="tok-kw">const</span> lum <span class="tok-op">=</span> <span class="tok-punct">([</span>r<span class="tok-punct">,</span> g<span class="tok-punct">,</span> b<span class="tok-punct">]:</span> <span class="tok-type">RGB</span><span class="tok-punct">)</span> <span class="tok-op">=&gt;</span>
+    <span class="tok-num">0.2126</span> <span class="tok-op">*</span> <span class="tok-fn">linearize</span><span class="tok-punct">(</span>r<span class="tok-punct">)</span> <span class="tok-op">+</span> <span class="tok-num">0.7152</span> <span class="tok-op">*</span> <span class="tok-fn">linearize</span><span class="tok-punct">(</span>g<span class="tok-punct">)</span> <span class="tok-op">+</span> <span class="tok-num">0.0722</span> <span class="tok-op">*</span> <span class="tok-fn">linearize</span><span class="tok-punct">(</span>b<span class="tok-punct">);</span>
+  <span class="tok-kw">const</span> <span class="tok-punct">[</span>hi<span class="tok-punct">,</span> lo<span class="tok-punct">]</span> <span class="tok-op">=</span> <span class="tok-punct">[</span><span class="tok-fn">lum</span><span class="tok-punct">(</span>fg<span class="tok-punct">),</span> <span class="tok-fn">lum</span><span class="tok-punct">(</span>bg<span class="tok-punct">)].</span><span class="tok-fn">sort</span><span class="tok-punct">((</span>a<span class="tok-punct">,</span> b<span class="tok-punct">)</span> <span class="tok-op">=&gt;</span> b <span class="tok-op">-</span> a<span class="tok-punct">);</span>
+  <span class="tok-kw">return</span> <span class="tok-type">Number</span><span class="tok-punct">(((</span>hi <span class="tok-op">+</span> <span class="tok-num">0.05</span><span class="tok-punct">)</span> <span class="tok-op">/</span> <span class="tok-punct">(</span>lo <span class="tok-op">+</span> <span class="tok-num">0.05</span><span class="tok-punct">)).</span><span class="tok-fn">toFixed</span><span class="tok-punct">(</span><span class="tok-num">2</span><span class="tok-punct">));</span>
+<span class="tok-punct">}</span></code></pre>
+
+        <pre class="code-pane" data-pane="py"><code><span class="tok-comment"># Convert OKLCH polar coordinates to OKLab Cartesian</span>
+<span class="tok-kw">import</span> math
+<span class="tok-kw">from</span> dataclasses <span class="tok-kw">import</span> dataclass
+
+<span class="tok-attr">@dataclass(frozen=True)</span>
+<span class="tok-kw">class</span> <span class="tok-type">Oklch</span><span class="tok-punct">:</span>
+    l<span class="tok-punct">:</span> <span class="tok-type">float</span>
+    c<span class="tok-punct">:</span> <span class="tok-type">float</span>
+    h<span class="tok-punct">:</span> <span class="tok-type">float</span>
+
+    <span class="tok-kw">def</span> <span class="tok-fn">to_oklab</span><span class="tok-punct">(</span>self<span class="tok-punct">)</span> <span class="tok-op">-&gt;</span> <span class="tok-type">tuple</span><span class="tok-punct">[</span><span class="tok-type">float</span><span class="tok-punct">,</span> <span class="tok-type">float</span><span class="tok-punct">,</span> <span class="tok-type">float</span><span class="tok-punct">]:</span>
+        rad <span class="tok-op">=</span> math<span class="tok-punct">.</span><span class="tok-fn">radians</span><span class="tok-punct">(</span>self<span class="tok-punct">.</span>h<span class="tok-punct">)</span>
+        <span class="tok-kw">return</span> <span class="tok-punct">(</span>self<span class="tok-punct">.</span>l<span class="tok-punct">,</span> self<span class="tok-punct">.</span>c <span class="tok-op">*</span> math<span class="tok-punct">.</span><span class="tok-fn">cos</span><span class="tok-punct">(</span>rad<span class="tok-punct">),</span> self<span class="tok-punct">.</span>c <span class="tok-op">*</span> math<span class="tok-punct">.</span><span class="tok-fn">sin</span><span class="tok-punct">(</span>rad<span class="tok-punct">))</span>
+
+violet <span class="tok-op">=</span> <span class="tok-type">Oklch</span><span class="tok-punct">(</span><span class="tok-num">0.775</span><span class="tok-punct">,</span> <span class="tok-num">0.132</span><span class="tok-punct">,</span> <span class="tok-num">298.0</span><span class="tok-punct">)</span>
+<span class="tok-fn">print</span><span class="tok-punct">(</span><span class="tok-str">f"OKLab: {violet.to_oklab()}"</span><span class="tok-punct">)</span></code></pre>
+
+        <pre class="code-pane" data-pane="diff"><code><span class="tok-diff-hdr">@@ -14,7 +14,7 @@ // theme/accents.toml</span>
+ <span class="tok-comment"># Dark polarity accent tokens</span>
+<span class="tok-diff-del">-red    = "#FF5A67" # L=0.690, high chroma bloom</span>
+<span class="tok-diff-add">+red    = "#FE8589" # L=0.752, APCA -55.2, balanced</span>
+<span class="tok-diff-del">-yellow = "#FFE066" # L=0.905, overpowers neighbors</span>
+<span class="tok-diff-add">+yellow = "#ECC865" # L=0.845, warm gold, calm luminance</span>
+ cyan   = "#60D3E9" # L=0.810, APCA -70.1</code></pre>
+      </div>
+    </section>
+
+    <!-- SECTION 5: TERMINAL & ANSI -->
+    <section id="terminal" aria-labelledby="terminal-title">
+      <div class="section-head">
+        <h2 id="terminal-title">Terminal and ANSI 16 colors</h2>
+        <p>Terminal preview alongside the 16-color ANSI palette.</p>
+      </div>
+
+      <div class="term-grid">
+        <div class="terminal">
+          <div class="term-bar">
+            <div class="term-dots" aria-hidden="true">
+              <span class="term-dot" style="background: var(--red);"></span>
+              <span class="term-dot" style="background: var(--yellow);"></span>
+              <span class="term-dot" style="background: var(--lime);"></span>
+            </div>
+            <span>zsh, ~/projects/essence (main)</span>
+            <span style="color: var(--lime);">clean</span>
+          </div>
+          <div class="term-body"><span style="color: var(--meta);">$</span> <span style="color: var(--strong);">git status -sb &amp;&amp; cargo test --quiet</span>
+<span style="color: var(--violet);">## main...origin/main</span>
+<span style="color: var(--lime);"> M</span> palette/tokens.json
+<span style="color: var(--orange);">??</span> themes/essence-light.toml
+
+<span style="color: var(--faint);">running 12 tests</span>
+<span style="color: var(--lime);">............</span>
+<span style="color: var(--fg);">test result: </span><span style="color: var(--lime); font-weight: 600;">ok</span><span style="color: var(--fg);">. 12 passed; 0 failed; 0 ignored</span>
+<span class="t-user"><span style="color: var(--orange); font-weight: 600;">&gt;</span> Verify APCA Lc &ge; 55 across every dark accent token.</span><span style="color: var(--pink); font-style: italic;">Checking gamut boundaries and contrast ratios.</span>
+<span style="color: var(--cyan);">audit</span> <span style="color: var(--meta);">oklch --gamut srgb --apca-floor 55</span>
+<span style="color: var(--violet);">|</span> All <span style="color: var(--strong);">8</span> accents pass <span style="color: var(--lime);">WCAG AAA</span> (7.69 to 11.20) and <span style="color: var(--azure);">APCA |Lc| 55 to 75</span>.</div>
+        </div>
+
+        <div class="ansi-panel">
+          <div class="ui-panel-title">ANSI 0 to 15 mapping, click to copy</div>
+          <div class="ansi-grid" id="ansi-grid"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 6: COLOR SCIENCE -->
+    <section id="principles" aria-labelledby="principles-title">
+      <div class="section-head">
+        <h2 id="principles-title">OKLCH and APCA calibration</h2>
+        <p>Calibration rules behind the neutral scale, accent wheel, and light mode palette.</p>
+      </div>
+
+      <div class="theory-grid">
+        <div class="theory-card">
+          <h3>OKLCH lightness uniformity</h3>
+          <p>
+            HSL assigns the same lightness number to hues that look very different
+            in brightness. Essence sets each accent in OKLCH so dark accents sit
+            between L 0.752 and 0.845, and light accents sit between L 0.485 and
+            0.545.
+          </p>
+        </div>
+
+        <div class="theory-card">
+          <h3>Helmholtz-Kohlrausch and halation</h3>
+          <p>
+            High chroma colors on dark backgrounds look brighter than their
+            measured luminance and increase light scatter on thin text. Essence
+            caps dark foreground white at <code>#F4F2EF</code> and dark accent
+            chroma between C 0.108 and 0.148.
+          </p>
+        </div>
+
+        <div class="theory-card">
+          <h3>Separate dark and light palettes</h3>
+          <p>
+            Inverting a dark palette produces washed-out colors on paper. Essence
+            Light uses a warm <code>#FBF8F3</code> background with darker pigments
+            and shifts yellow to ochre <code>#91680A</code> so every accent clears
+            WCAG AA.
+          </p>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <span>Essence color scheme. <a href="https://github.com/jaltez/essence" target="_blank" rel="noopener noreferrer">GitHub</a></span>
+    <span>Made by <a href="https://javieraltez.com" target="_blank" rel="noopener noreferrer">Javier Altez</a></span>
+  </footer>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <script>
+    /* =========================================================================
+       PALETTE DEFINITIONS
+       ========================================================================= */
+    const NEUTRALS = [
+      { name: 'paper', hex: '#FBF8F3', dark: false },
+      { name: '50',    hex: '#F2EEE8', dark: false },
+      { name: '100',   hex: '#E7E2DC', dark: false },
+      { name: '200',   hex: '#D3CFC8', dark: false },
+      { name: '300',   hex: '#B6B2AC', dark: false },
+      { name: '400',   hex: '#94908A', dark: true  },
+      { name: '500',   hex: '#746F6A', dark: true  },
+      { name: '600',   hex: '#57534F', dark: true  },
+      { name: '700',   hex: '#3C3935', dark: true  },
+      { name: '800',   hex: '#272523', dark: true  },
+      { name: '850',   hex: '#1F1E1C', dark: true  },
+      { name: '900',   hex: '#171615', dark: true  },
+      { name: '950',   hex: '#10100F', dark: true  },
+      { name: 'ink',   hex: '#090807', dark: true  },
+    ];
+
+    const THEMES = {
+      dark: {
+        name: 'Essence Dark',
+        slug: 'essence-dark',
+        type: 'dark',
+        bg: '#171615', bgPanel: '#10100F', bgSurface: '#1F1E1C', bgCode: '#1C1B1A',
+        bgHover: '#272523', bgSelect: '#2B2636', bgUser: '#261E19', bgTool: '#1C1B1D',
+        bgErrTint: '#2D1A1C', bgOkTint: '#1B2619', bgWarnTint: '#2A2416', bgInfoTint: '#17222B',
+        shadow: '#090807',
+        strong: '#F4F2EF', fg: '#E3E0DC', dim: '#C3BFB9', meta: '#A7A29C', faint: '#94908A',
+        chipFg: '#141312',
+        border: '#3C3935', borderQuiet: '#272523', borderFocus: '#8A6FD0', rule: '#33302D',
+        violet: '#C0A3FF', pink: '#EF93D9', red: '#FE8589', orange: '#FCA169',
+        yellow: '#ECC865', lime: '#9DD677', cyan: '#60D3E9', azure: '#7CBBFC',
+        ansi: [
+          '#171615', '#FE8589', '#9DD677', '#ECC865', '#7CBBFC', '#C0A3FF', '#60D3E9', '#E3E0DC',
+          '#746F6A', '#FCA169', '#B1E28F', '#F4D680', '#96CAFD', '#EF93D9', '#80DFEF', '#F4F2EF',
+        ],
+      },
+      light: {
+        name: 'Essence Light',
+        slug: 'essence-light',
+        type: 'light',
+        bg: '#FBF8F3', bgPanel: '#F2EEE8', bgSurface: '#FFFFFF', bgCode: '#F3EFE9',
+        bgHover: '#EAE5DD', bgSelect: '#EBE4F7', bgUser: '#F9EDE3', bgTool: '#EFECE8',
+        bgErrTint: '#FCECEE', bgOkTint: '#EEF5E8', bgWarnTint: '#FBF3DE', bgInfoTint: '#E9F3FA',
+        shadow: '#D3CFC8',
+        strong: '#11100E', fg: '#201E1C', dim: '#3C3935', meta: '#5D5954', faint: '#746F6A',
+        chipFg: '#FBF8F3',
+        border: '#D3CFC8', borderQuiet: '#E7E2DC', borderFocus: '#6A43B0', rule: '#DDD8D0',
+        violet: '#6A43B0', pink: '#9F337F', red: '#B12532', orange: '#AE4F0C',
+        yellow: '#91680A', lime: '#417820', cyan: '#087485', azure: '#1063AE',
+        ansi: [
+          '#201E1C', '#B12532', '#417820', '#91680A', '#1063AE', '#6A43B0', '#087485', '#D3CFC8',
+          '#5D5954', '#AE4F0C', '#4E8C28', '#A87A14', '#2576C4', '#9F337F', '#178A9C', '#FBF8F3',
+        ],
+      },
+    };
+
+    const ACCENT_META = [
+      { key: 'violet', label: 'Violet', role: 'Accent / Keywords',  dark: { oklch: '0.775 0.132 298', wcag: '8.54',  apca: '-59.9' }, light: { oklch: '0.485 0.165 296', wcag: '6.52', apca: '+79.4' } },
+      { key: 'pink',   label: 'Pink',   role: 'Operators / Special',dark: { oklch: '0.780 0.140 336', wcag: '8.47',  apca: '-59.7' }, light: { oklch: '0.505 0.165 342', wcag: '6.09', apca: '+77.1' } },
+      { key: 'red',    label: 'Red',    role: 'Errors / Deletions', dark: { oklch: '0.752 0.148 19',  wcag: '7.69',  apca: '-55.2' }, light: { oklch: '0.500 0.175 22',  wcag: '6.23', apca: '+77.1' } },
+      { key: 'orange', label: 'Orange', role: 'Numbers / Prompts',  dark: { oklch: '0.790 0.130 52',  wcag: '8.99',  apca: '-62.7' }, light: { oklch: '0.540 0.142 48',  wcag: '5.05', apca: '+72.0' } },
+      { key: 'yellow', label: 'Yellow', role: 'Warnings / Attrs',   dark: { oklch: '0.845 0.125 90',  wcag: '11.20', apca: '-74.6' }, light: { oklch: '0.545 0.110 80',  wcag: '4.73', apca: '+70.4' } },
+      { key: 'lime',   label: 'Lime',   role: 'Success / Strings',  dark: { oklch: '0.815 0.138 134', wcag: '10.60', apca: '-71.4' }, light: { oklch: '0.515 0.132 136', wcag: '5.04', apca: '+72.3' } },
+      { key: 'cyan',   label: 'Cyan',   role: 'Functions / Tools',  dark: { oklch: '0.810 0.108 212', wcag: '10.32', apca: '-70.1' }, light: { oklch: '0.515 0.088 212', wcag: '5.15', apca: '+72.7' } },
+      { key: 'azure',  label: 'Azure',  role: 'Types / Links',      dark: { oklch: '0.775 0.114 250', wcag: '8.92',  apca: '-62.2' }, light: { oklch: '0.495 0.140 252', wcag: '5.80', apca: '+76.1' } },
+    ];
+
+    /* =========================================================================
+       ON-THE-FLY CONFIG GENERATORS
+       ========================================================================= */
+    function hexToRgbFloat(hex) {
+      const h = hex.replace('#', '');
+      return [0, 2, 4].map(i => (parseInt(h.slice(i, i + 2), 16) / 255).toFixed(6));
+    }
+
+    function itermEntry(key, hex) {
+      const [r, g, b] = hexToRgbFloat(hex);
+      return `  <key>${key}</key>
+  <dict>
+    <key>Color Space</key><string>sRGB</string>
+    <key>Red Component</key><real>${r}</real>
+    <key>Green Component</key><real>${g}</real>
+    <key>Blue Component</key><real>${b}</real>
+  </dict>`;
+    }
+
+    const GENERATORS = {
+      editors: [
+        {
+          id: 'vscode',
+          label: 'VS Code',
+          filename: p => `${p.slug}-color-theme.json`,
+          hint: p => `Place inside a VS Code theme extension or reference via workbench.colorCustomizations`,
+          build: p => JSON.stringify({
+            $schema: 'vscode://schemas/color-theme',
+            name: p.name,
+            type: p.type,
+            semanticHighlighting: true,
+            colors: {
+              'editor.background': p.bg,
+              'editor.foreground': p.fg,
+              'editor.lineHighlightBackground': p.bgHover,
+              'editor.selectionBackground': p.bgSelect,
+              'editorCursor.foreground': p.violet,
+              'editorLineNumber.foreground': p.faint,
+              'editorLineNumber.activeForeground': p.strong,
+              'editorIndentGuide.background1': p.borderQuiet,
+              'editorIndentGuide.activeBackground1': p.border,
+              'sideBar.background': p.bgPanel,
+              'sideBar.foreground': p.dim,
+              'sideBar.border': p.borderQuiet,
+              'activityBar.background': p.bgPanel,
+              'activityBar.foreground': p.strong,
+              'activityBar.inactiveForeground': p.faint,
+              'activityBarBadge.background': p.violet,
+              'activityBarBadge.foreground': p.chipFg,
+              'titleBar.activeBackground': p.bgPanel,
+              'titleBar.activeForeground': p.fg,
+              'statusBar.background': p.bgPanel,
+              'statusBar.foreground': p.meta,
+              'statusBar.border': p.borderQuiet,
+              'tab.activeBackground': p.bg,
+              'tab.activeForeground': p.strong,
+              'tab.inactiveBackground': p.bgPanel,
+              'tab.inactiveForeground': p.meta,
+              'tab.activeBorderTop': p.violet,
+              'panel.background': p.bgPanel,
+              'panel.border': p.borderQuiet,
+              'focusBorder': p.borderFocus,
+              'input.background': p.bg,
+              'input.border': p.border,
+              'input.foreground': p.strong,
+              'button.background': p.violet,
+              'button.foreground': p.chipFg,
+              'list.activeSelectionBackground': p.bgSelect,
+              'list.activeSelectionForeground': p.strong,
+              'list.hoverBackground': p.bgHover,
+              'diffEditor.insertedTextBackground': p.bgOkTint,
+              'diffEditor.removedTextBackground': p.bgErrTint,
+              'gitDecoration.addedResourceForeground': p.lime,
+              'gitDecoration.modifiedResourceForeground': p.orange,
+              'gitDecoration.deletedResourceForeground': p.red,
+              'terminal.background': p.bgPanel,
+              'terminal.foreground': p.fg,
+              'terminal.ansiBlack': p.ansi[0],
+              'terminal.ansiRed': p.ansi[1],
+              'terminal.ansiGreen': p.ansi[2],
+              'terminal.ansiYellow': p.ansi[3],
+              'terminal.ansiBlue': p.ansi[4],
+              'terminal.ansiMagenta': p.ansi[5],
+              'terminal.ansiCyan': p.ansi[6],
+              'terminal.ansiWhite': p.ansi[7],
+              'terminal.ansiBrightBlack': p.ansi[8],
+              'terminal.ansiBrightRed': p.ansi[9],
+              'terminal.ansiBrightGreen': p.ansi[10],
+              'terminal.ansiBrightYellow': p.ansi[11],
+              'terminal.ansiBrightBlue': p.ansi[12],
+              'terminal.ansiBrightMagenta': p.ansi[13],
+              'terminal.ansiBrightCyan': p.ansi[14],
+              'terminal.ansiBrightWhite': p.ansi[15],
+            },
+            tokenColors: [
+              { scope: ['comment', 'punctuation.definition.comment'], settings: { foreground: p.faint, fontStyle: 'italic' } },
+              { scope: ['keyword', 'storage.type', 'storage.modifier'], settings: { foreground: p.violet } },
+              { scope: ['entity.name.function', 'support.function'], settings: { foreground: p.cyan } },
+              { scope: ['entity.name.type', 'entity.name.class', 'support.type'], settings: { foreground: p.azure } },
+              { scope: ['string', 'markup.inline.raw.string'], settings: { foreground: p.lime } },
+              { scope: ['constant.numeric', 'constant.language', 'constant.character'], settings: { foreground: p.orange } },
+              { scope: ['keyword.operator', 'punctuation.accessor'], settings: { foreground: p.pink } },
+              { scope: ['entity.other.attribute-name', 'meta.decorator'], settings: { foreground: p.yellow } },
+              { scope: ['invalid', 'invalid.illegal'], settings: { foreground: p.red } },
+              { scope: ['markup.heading'], settings: { foreground: p.violet, fontStyle: 'bold' } },
+              { scope: ['markup.bold'], settings: { foreground: p.strong, fontStyle: 'bold' } },
+            ],
+          }, null, 2),
+        },
+        {
+          id: 'neovim',
+          label: 'Neovim',
+          filename: p => `${p.slug}.lua`,
+          hint: p => `Save to ~/.config/nvim/colors/${p.slug}.lua then run :colorscheme ${p.slug}`,
+          build: p => `-- ${p.name} for Neovim
+vim.cmd("hi clear")
+if vim.fn.exists("syntax_on") == 1 then vim.cmd("syntax reset") end
+vim.o.termguicolors = true
+vim.o.background = "${p.type}"
+vim.g.colors_name = "${p.slug}"
+
+local c = {
+  bg = "${p.bg}", bg_panel = "${p.bgPanel}", bg_surface = "${p.bgSurface}",
+  bg_hover = "${p.bgHover}", bg_select = "${p.bgSelect}",
+  bg_ok = "${p.bgOkTint}", bg_err = "${p.bgErrTint}", bg_warn = "${p.bgWarnTint}",
+  strong = "${p.strong}", fg = "${p.fg}", dim = "${p.dim}", meta = "${p.meta}", faint = "${p.faint}",
+  border = "${p.border}", border_quiet = "${p.borderQuiet}",
+  violet = "${p.violet}", pink = "${p.pink}", red = "${p.red}", orange = "${p.orange}",
+  yellow = "${p.yellow}", lime = "${p.lime}", cyan = "${p.cyan}", azure = "${p.azure}",
+}
+
+local hi = function(group, opts) vim.api.nvim_set_hl(0, group, opts) end
+
+-- UI
+hi("Normal",       { fg = c.fg, bg = c.bg })
+hi("NormalFloat",  { fg = c.fg, bg = c.bg_surface })
+hi("FloatBorder",  { fg = c.border, bg = c.bg_surface })
+hi("CursorLine",   { bg = c.bg_hover })
+hi("Visual",       { bg = c.bg_select })
+hi("LineNr",       { fg = c.faint })
+hi("CursorLineNr", { fg = c.strong, bold = true })
+hi("StatusLine",   { fg = c.meta, bg = c.bg_panel })
+hi("WinSeparator", { fg = c.border_quiet })
+hi("Search",       { fg = c.bg, bg = c.yellow })
+hi("IncSearch",    { fg = c.bg, bg = c.orange })
+hi("Pmenu",        { fg = c.dim, bg = c.bg_surface })
+hi("PmenuSel",     { fg = c.strong, bg = c.bg_select, bold = true })
+
+-- Syntax & Treesitter
+hi("Comment",      { fg = c.faint, italic = true })
+hi("Keyword",      { fg = c.violet })
+hi("Statement",    { fg = c.violet })
+hi("Function",     { fg = c.cyan })
+hi("Type",         { fg = c.azure })
+hi("String",       { fg = c.lime })
+hi("Number",       { fg = c.orange })
+hi("Constant",     { fg = c.orange })
+hi("Operator",     { fg = c.pink })
+hi("PreProc",      { fg = c.yellow })
+hi("Identifier",   { fg = c.fg })
+hi("Delimiter",    { fg = c.meta })
+hi("Error",        { fg = c.red, bold = true })
+
+hi("@comment",     { link = "Comment" })
+hi("@keyword",     { link = "Keyword" })
+hi("@function",    { link = "Function" })
+hi("@type",        { link = "Type" })
+hi("@string",      { link = "String" })
+hi("@number",      { link = "Number" })
+hi("@operator",    { link = "Operator" })
+hi("@attribute",   { fg = c.yellow })
+hi("@variable",    { fg = c.fg })
+
+-- Diagnostics & Diff
+hi("DiagnosticError", { fg = c.red })
+hi("DiagnosticWarn",  { fg = c.yellow })
+hi("DiagnosticInfo",  { fg = c.azure })
+hi("DiagnosticHint",  { fg = c.cyan })
+hi("DiffAdd",         { bg = c.bg_ok })
+hi("DiffDelete",      { bg = c.bg_err })
+hi("DiffChange",      { bg = c.bg_warn })
+
+-- Terminal ANSI 0 to 15
+${p.ansi.map((hex, i) => `vim.g.terminal_color_${i} = "${hex}"`).join('\n')}`,
+        },
+        {
+          id: 'helix',
+          label: 'Helix',
+          filename: p => `${p.slug}.toml`,
+          hint: p => `Save to ~/.config/helix/themes/${p.slug}.toml and set theme = "${p.slug}" in config.toml`,
+          build: p => `# ${p.name} for Helix
+
+"ui.background" = { bg = "bg" }
+"ui.text" = { fg = "fg" }
+"ui.text.focus" = { fg = "strong", modifiers = ["bold"] }
+"ui.cursor" = { fg = "chip_fg", bg = "violet" }
+"ui.cursorline.primary" = { bg = "bg_hover" }
+"ui.selection" = { bg = "bg_select" }
+"ui.linenr" = { fg = "faint" }
+"ui.linenr.selected" = { fg = "strong" }
+"ui.statusline" = { fg = "meta", bg = "bg_panel" }
+"ui.statusline.normal" = { fg = "chip_fg", bg = "violet", modifiers = ["bold"] }
+"ui.statusline.insert" = { fg = "chip_fg", bg = "lime", modifiers = ["bold"] }
+"ui.statusline.select" = { fg = "chip_fg", bg = "orange", modifiers = ["bold"] }
+"ui.popup" = { fg = "fg", bg = "bg_surface" }
+"ui.window" = { fg = "border_quiet" }
+"ui.menu" = { fg = "dim", bg = "bg_surface" }
+"ui.menu.selected" = { fg = "strong", bg = "bg_select" }
+
+"comment" = { fg = "faint", modifiers = ["italic"] }
+"keyword" = { fg = "violet" }
+"function" = { fg = "cyan" }
+"type" = { fg = "azure" }
+"string" = { fg = "lime" }
+"constant" = { fg = "orange" }
+"constant.numeric" = { fg = "orange" }
+"operator" = { fg = "pink" }
+"attribute" = { fg = "yellow" }
+"punctuation" = { fg = "meta" }
+"variable" = { fg = "fg" }
+"markup.heading" = { fg = "violet", modifiers = ["bold"] }
+"markup.raw" = { fg = "orange" }
+"markup.link.url" = { fg = "azure", underline = { style = "line" } }
+
+"diagnostic.error" = { underline = { color = "red", style = "curl" } }
+"diagnostic.warning" = { underline = { color = "yellow", style = "curl" } }
+"error" = "red"
+"warning" = "yellow"
+"info" = "azure"
+"hint" = "cyan"
+"diff.plus" = "lime"
+"diff.minus" = "red"
+"diff.delta" = "orange"
+
+[palette]
+bg = "${p.bg}"
+bg_panel = "${p.bgPanel}"
+bg_surface = "${p.bgSurface}"
+bg_hover = "${p.bgHover}"
+bg_select = "${p.bgSelect}"
+strong = "${p.strong}"
+fg = "${p.fg}"
+dim = "${p.dim}"
+meta = "${p.meta}"
+faint = "${p.faint}"
+chip_fg = "${p.chipFg}"
+border_quiet = "${p.borderQuiet}"
+violet = "${p.violet}"
+pink = "${p.pink}"
+red = "${p.red}"
+orange = "${p.orange}"
+yellow = "${p.yellow}"
+lime = "${p.lime}"
+cyan = "${p.cyan}"
+azure = "${p.azure}"`,
+        },
+        {
+          id: 'zed',
+          label: 'Zed',
+          filename: p => `${p.slug}.json`,
+          hint: p => `Place in ~/.config/zed/themes/${p.slug}.json and select "${p.name}" in Theme Selector`,
+          build: p => JSON.stringify({
+            $schema: 'https://zed.dev/schema/themes/v0.2.0.json',
+            name: 'Essence',
+            author: 'Javier Altez',
+            themes: [
+              {
+                name: p.name,
+                appearance: p.type,
+                style: {
+                  border: p.border,
+                  'border.variant': p.borderQuiet,
+                  'border.focused': p.borderFocus,
+                  background: p.bgPanel,
+                  'surface.background': p.bgSurface,
+                  'elevated_surface.background': p.bgSurface,
+                  'editor.background': p.bg,
+                  'editor.foreground': p.fg,
+                  'editor.gutter.background': p.bg,
+                  'editor.active_line.background': p.bgHover,
+                  'editor.line_number': p.faint,
+                  'editor.active_line_number': p.strong,
+                  text: p.fg,
+                  'text.muted': p.meta,
+                  'text.accent': p.violet,
+                  'status_bar.background': p.bgPanel,
+                  'title_bar.background': p.bgPanel,
+                  'tab_bar.background': p.bgPanel,
+                  'tab.active_background': p.bg,
+                  'tab.inactive_background': p.bgPanel,
+                  'terminal.background': p.bgPanel,
+                  'terminal.foreground': p.fg,
+                  'terminal.ansi.black': p.ansi[0],
+                  'terminal.ansi.red': p.ansi[1],
+                  'terminal.ansi.green': p.ansi[2],
+                  'terminal.ansi.yellow': p.ansi[3],
+                  'terminal.ansi.blue': p.ansi[4],
+                  'terminal.ansi.magenta': p.ansi[5],
+                  'terminal.ansi.cyan': p.ansi[6],
+                  'terminal.ansi.white': p.ansi[7],
+                  'terminal.ansi.bright_black': p.ansi[8],
+                  'terminal.ansi.bright_red': p.ansi[9],
+                  'terminal.ansi.bright_green': p.ansi[10],
+                  'terminal.ansi.bright_yellow': p.ansi[11],
+                  'terminal.ansi.bright_blue': p.ansi[12],
+                  'terminal.ansi.bright_magenta': p.ansi[13],
+                  'terminal.ansi.bright_cyan': p.ansi[14],
+                  'terminal.ansi.bright_white': p.ansi[15],
+                  error: p.red,
+                  warning: p.yellow,
+                  info: p.azure,
+                  created: p.lime,
+                  modified: p.orange,
+                  deleted: p.red,
+                  syntax: {
+                    comment: { color: p.faint, font_style: 'italic' },
+                    keyword: { color: p.violet },
+                    function: { color: p.cyan },
+                    type: { color: p.azure },
+                    string: { color: p.lime },
+                    number: { color: p.orange },
+                    constant: { color: p.orange },
+                    operator: { color: p.pink },
+                    attribute: { color: p.yellow },
+                    punctuation: { color: p.meta },
+                    variable: { color: p.fg },
+                  },
+                },
+              },
+            ],
+          }, null, 2),
+        },
+      ],
+
+      terminals: [
+        {
+          id: 'ghostty',
+          label: 'Ghostty',
+          filename: p => p.slug,
+          hint: p => `Save to ~/.config/ghostty/themes/${p.slug} and set theme = ${p.slug}`,
+          build: p => `# ${p.name} for Ghostty
+background = ${p.bg}
+foreground = ${p.fg}
+cursor-color = ${p.violet}
+cursor-text = ${p.chipFg}
+selection-background = ${p.bgSelect}
+selection-foreground = ${p.strong}
+
+${p.ansi.map((hex, i) => `palette = ${i}=${hex}`).join('\n')}`,
+        },
+        {
+          id: 'kitty',
+          label: 'Kitty',
+          filename: p => `${p.slug}.conf`,
+          hint: p => `Save to ~/.config/kitty/themes/${p.slug}.conf and add: include themes/${p.slug}.conf`,
+          build: p => `# ${p.name} for Kitty
+foreground            ${p.fg}
+background            ${p.bg}
+selection_foreground  ${p.strong}
+selection_background  ${p.bgSelect}
+cursor                ${p.violet}
+cursor_text_color     ${p.chipFg}
+url_color             ${p.azure}
+
+active_border_color   ${p.borderFocus}
+inactive_border_color ${p.borderQuiet}
+active_tab_foreground ${p.strong}
+active_tab_background ${p.bgSurface}
+inactive_tab_foreground ${p.meta}
+inactive_tab_background ${p.bgPanel}
+
+${p.ansi.map((hex, i) => `color${String(i).padEnd(2, ' ')} ${hex}`).join('\n')}`,
+        },
+        {
+          id: 'alacritty',
+          label: 'Alacritty',
+          filename: p => `${p.slug}.toml`,
+          hint: p => `Import in ~/.config/alacritty/alacritty.toml via general.import = ["${p.slug}.toml"]`,
+          build: p => `# ${p.name} for Alacritty
+[colors.primary]
+background = "${p.bg}"
+foreground = "${p.fg}"
+
+[colors.cursor]
+text = "${p.chipFg}"
+cursor = "${p.violet}"
+
+[colors.selection]
+text = "${p.strong}"
+background = "${p.bgSelect}"
+
+[colors.normal]
+black   = "${p.ansi[0]}"
+red     = "${p.ansi[1]}"
+green   = "${p.ansi[2]}"
+yellow  = "${p.ansi[3]}"
+blue    = "${p.ansi[4]}"
+magenta = "${p.ansi[5]}"
+cyan    = "${p.ansi[6]}"
+white   = "${p.ansi[7]}"
+
+[colors.bright]
+black   = "${p.ansi[8]}"
+red     = "${p.ansi[9]}"
+green   = "${p.ansi[10]}"
+yellow  = "${p.ansi[11]}"
+blue    = "${p.ansi[12]}"
+magenta = "${p.ansi[13]}"
+cyan    = "${p.ansi[14]}"
+white   = "${p.ansi[15]}"`,
+        },
+        {
+          id: 'wezterm',
+          label: 'WezTerm',
+          filename: p => `${p.slug}.toml`,
+          hint: p => `Save to ~/.config/wezterm/colors/${p.slug}.toml and set config.color_scheme = "${p.name}"`,
+          build: p => `# ${p.name} for WezTerm
+[metadata]
+name = "${p.name}"
+
+[colors]
+foreground = "${p.fg}"
+background = "${p.bg}"
+cursor_bg = "${p.violet}"
+cursor_fg = "${p.chipFg}"
+cursor_border = "${p.violet}"
+selection_bg = "${p.bgSelect}"
+selection_fg = "${p.strong}"
+scrollbar_thumb = "${p.border}"
+split = "${p.borderQuiet}"
+
+ansi = [
+  ${p.ansi.slice(0, 8).map(h => `"${h}"`).join(', ')},
+]
+brights = [
+  ${p.ansi.slice(8, 16).map(h => `"${h}"`).join(', ')},
+]`,
+        },
+        {
+          id: 'wt',
+          label: 'Windows Terminal',
+          filename: p => `${p.slug}.json`,
+          hint: p => `Paste into the "schemes" array in Windows Terminal settings.json`,
+          build: p => JSON.stringify({
+            name: p.name,
+            background: p.bg,
+            foreground: p.fg,
+            cursorColor: p.violet,
+            selectionBackground: p.bgSelect,
+            black: p.ansi[0], red: p.ansi[1], green: p.ansi[2], yellow: p.ansi[3],
+            blue: p.ansi[4], purple: p.ansi[5], cyan: p.ansi[6], white: p.ansi[7],
+            brightBlack: p.ansi[8], brightRed: p.ansi[9], brightGreen: p.ansi[10], brightYellow: p.ansi[11],
+            brightBlue: p.ansi[12], brightPurple: p.ansi[13], brightCyan: p.ansi[14], brightWhite: p.ansi[15],
+          }, null, 2),
+        },
+        {
+          id: 'iterm2',
+          label: 'iTerm2',
+          filename: p => `${p.name.replace(' ', '-')}.itermcolors`,
+          hint: p => `Download and import in iTerm2 under Settings, Profiles, Colors`,
+          build: p => `<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<dict>
+${p.ansi.map((hex, i) => itermEntry(`Ansi ${i} Color`, hex)).join('\n')}
+${itermEntry('Background Color', p.bg)}
+${itermEntry('Foreground Color', p.fg)}
+${itermEntry('Bold Color', p.strong)}
+${itermEntry('Cursor Color', p.violet)}
+${itermEntry('Cursor Text Color', p.chipFg)}
+${itermEntry('Selection Color', p.bgSelect)}
+${itermEntry('Selected Text Color', p.strong)}
+</dict>
+</plist>`,
+        },
+      ],
+
+      web: [
+        {
+          id: 'css',
+          label: 'CSS Variables',
+          filename: p => `${p.slug}.css`,
+          hint: p => `Drop directly into your stylesheet`,
+          build: p => `/* ${p.name}: CSS Custom Properties */
+:root {
+  /* Backgrounds */
+  --es-bg:           ${p.bg};
+  --es-bg-panel:     ${p.bgPanel};
+  --es-bg-surface:   ${p.bgSurface};
+  --es-bg-code:      ${p.bgCode};
+  --es-bg-hover:     ${p.bgHover};
+  --es-bg-select:    ${p.bgSelect};
+
+  /* Text */
+  --es-strong:       ${p.strong};
+  --es-fg:           ${p.fg};
+  --es-dim:          ${p.dim};
+  --es-meta:         ${p.meta};
+  --es-faint:        ${p.faint};
+  --es-chip-fg:      ${p.chipFg};
+
+  /* Lines */
+  --es-border:       ${p.border};
+  --es-border-quiet: ${p.borderQuiet};
+  --es-border-focus: ${p.borderFocus};
+  --es-rule:         ${p.rule};
+
+  /* Accents */
+  --es-violet:       ${p.violet};
+  --es-pink:         ${p.pink};
+  --es-red:          ${p.red};
+  --es-orange:       ${p.orange};
+  --es-yellow:       ${p.yellow};
+  --es-lime:         ${p.lime};
+  --es-cyan:         ${p.cyan};
+  --es-azure:        ${p.azure};
+}`,
+        },
+        {
+          id: 'tailwind',
+          label: 'Tailwind v4',
+          filename: p => `${p.slug}.css`,
+          hint: p => `Import in your Tailwind CSS v4 entrypoint`,
+          build: p => `/* ${p.name}: Tailwind CSS v4 @theme */
+@theme {
+  --color-es-bg:         ${p.bg};
+  --color-es-panel:      ${p.bgPanel};
+  --color-es-surface:    ${p.bgSurface};
+  --color-es-border:     ${p.border};
+  --color-es-strong:     ${p.strong};
+  --color-es-fg:         ${p.fg};
+  --color-es-meta:       ${p.meta};
+  --color-es-faint:      ${p.faint};
+
+  --color-es-violet:     ${p.violet};
+  --color-es-pink:       ${p.pink};
+  --color-es-red:        ${p.red};
+  --color-es-orange:     ${p.orange};
+  --color-es-yellow:     ${p.yellow};
+  --color-es-lime:       ${p.lime};
+  --color-es-cyan:       ${p.cyan};
+  --color-es-azure:      ${p.azure};
+}`,
+        },
+        {
+          id: 'ka',
+          label: 'ka CLI',
+          filename: p => `${p.slug}.toml`,
+          hint: p => `Save to ~/.config/ka/themes/${p.slug}.toml and run /theme ${p.slug}`,
+          build: p => `# ${p.name} theme for ka
+[color]
+bg             = "${p.bg}"
+bg_panel       = "${p.bgPanel}"
+bg_surface     = "${p.bgSurface}"
+bg_code        = "${p.bgCode}"
+bg_user        = "${p.bgUser}"
+bg_tool        = "${p.bgTool}"
+bg_err_tint    = "${p.bgErrTint}"
+bg_select      = "${p.bgSelect}"
+bg_hover       = "${p.bgHover}"
+shadow         = "${p.shadow}"
+
+fg             = "${p.fg}"
+strong         = "${p.strong}"
+ink_dim        = "${p.dim}"
+meta           = "${p.meta}"
+faint          = "${p.faint}"
+chip_fg        = "${p.chipFg}"
+
+border         = "${p.border}"
+border_focus   = "${p.borderFocus}"
+border_quiet   = "${p.borderQuiet}"
+rule           = "${p.rule}"
+
+accent         = "${p.violet}"
+user           = "${p.orange}"
+tool           = "${p.cyan}"
+think          = "${p.pink}"
+ok             = "${p.lime}"
+warn           = "${p.yellow}"
+err            = "${p.red}"
+link           = "${p.azure}"
+sel_bg         = "${p.bgSelect}"
+sel_fg         = "${p.strong}"
+
+heading        = "${p.violet}"
+code_inline    = "${p.orange}"
+code_block     = "${p.fg}"
+syntax_comment = "${p.faint}"
+syntax_keyword = "${p.violet}"
+syntax_string  = "${p.lime}"
+syntax_number  = "${p.orange}"`,
+        },
+        {
+          id: 'json',
+          label: 'Raw JSON',
+          filename: p => `${p.slug}.json`,
+          hint: p => `Complete machine-readable token dump for custom scripts`,
+          build: p => JSON.stringify(p, null, 2),
+        },
+      ],
+    };
+
+    /* =========================================================================
+       UI STATE & RENDERING
+       ========================================================================= */
+    let activeTheme = 'dark';
+    let activeCat = 'editors';
+    let activeAppId = 'vscode';
+
+    const toastEl = document.getElementById('toast');
+    let toastTimer;
+    function showToast(msg) {
+      toastEl.textContent = msg;
+      toastEl.classList.add('show');
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => toastEl.classList.remove('show'), 1800);
+    }
+
+    function copyText(text, label) {
+      if (navigator.clipboard) navigator.clipboard.writeText(text).catch(() => {});
+      showToast(label || `Copied ${text}`);
+    }
+
+    function downloadFile(filename, content) {
+      const blob = new Blob([content], { type: 'text/plain;charset=utf-8' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = filename;
+      document.body.appendChild(a);
+      a.click();
+      a.remove();
+      URL.revokeObjectURL(url);
+      showToast(`Downloaded ${filename}`);
+    }
+
+    function renderPalette(themeKey) {
+      const p = THEMES[themeKey];
+
+      // Hero ribbon
+      document.getElementById('hero-ribbon').innerHTML = ACCENT_META.map(a => {
+        const hex = p[a.key];
+        return `<button class="ribbon-swatch" style="background:${hex}" data-copy="${hex}">
+          <span>${a.label}</span>
+          <span>${hex}</span>
+        </button>`;
+      }).join('');
+
+      // Accent cards
+      document.getElementById('accent-grid').innerHTML = ACCENT_META.map(a => {
+        const hex = p[a.key];
+        const m = a[themeKey];
+        return `<button class="swatch-card" data-copy="${hex}">
+          <div class="swatch-color" style="background:${hex}">
+            <span>${a.label}</span>
+            <span>${hex}</span>
+          </div>
+          <div class="swatch-body">
+            <div class="swatch-title"><strong>${a.role}</strong></div>
+            <div class="swatch-role">oklch(${m.oklch})</div>
+            <div class="swatch-metrics">
+              <span>WCAG ${m.wcag}:1</span>
+              <span>APCA ${m.apca}</span>
+            </div>
+          </div>
+        </button>`;
+      }).join('');
+
+      // Text tier hex readouts
+      for (const k of ['strong', 'fg', 'dim', 'meta', 'faint']) {
+        document.getElementById(`hex-${k}`).textContent = p[k];
+      }
+
+      // Surface tiles
+      const surfaces = [
+        ['Panel / Chrome', p.bgPanel],
+        ['Canvas', p.bg],
+        ['Code block', p.bgCode],
+        ['Card', p.bgSurface],
+        ['Selection', p.bgSelect],
+        ['Warm ember', p.bgUser],
+        ['Success tint', p.bgOkTint],
+        ['Error tint', p.bgErrTint],
+      ];
+      document.getElementById('surface-swatches').innerHTML = surfaces.map(([label, hex]) =>
+        `<div class="surf-tile" style="background:${hex}" data-copy="${hex}">
+          <span>${label}</span><code>${hex}</code>
+        </div>`
+      ).join('');
+
+      // ANSI 0-15 grid
+      const ansiNames = [
+        '00 Black', '01 Red', '02 Green', '03 Yellow',
+        '04 Blue', '05 Magenta', '06 Cyan', '07 White',
+        '08 BrBlack', '09 BrRed', '10 BrGreen', '11 BrYellow',
+        '12 BrBlue', '13 BrMag', '14 BrCyan', '15 BrWhite',
+      ];
+      const isLight = themeKey === 'light';
+      document.getElementById('ansi-grid').innerHTML = p.ansi.map((hex, i) => {
+        let fg = isLight ? '#FBF8F3' : '#141312';
+        if (i === 0 || i === 8) fg = '#FBF8F3';
+        if (i === 7 || i === 15) fg = '#141312';
+        return `<button class="ansi-chip" style="background:${hex};color:${fg}" data-copy="${hex}">
+          <strong>${ansiNames[i]}</strong>
+          <span>${hex}</span>
+        </button>`;
+      }).join('');
+    }
+
+    const PORT_DIRS = {
+      vscode: 'vscode', neovim: 'neovim', helix: 'helix', zed: 'zed',
+      ghostty: 'ghostty', kitty: 'kitty', alacritty: 'alacritty', wezterm: 'wezterm',
+      wt: 'windows-terminal', iterm2: 'iterm2', css: 'css', tailwind: 'tailwind',
+      ka: 'ka', json: 'json',
+    };
+    const fileCache = new Map();
+
+    async function renderGenerator() {
+      const p = THEMES[activeTheme];
+      const list = GENERATORS[activeCat];
+      if (!list.some(item => item.id === activeAppId)) {
+        activeAppId = list[0].id;
+      }
+      const app = list.find(item => item.id === activeAppId);
+
+      document.getElementById('gen-polarity-badge').textContent = `Polarity: ${p.name}`;
+
+      document.getElementById('app-pills').innerHTML = list.map(item =>
+        `<button class="app-btn" type="button" data-app="${item.id}" aria-pressed="${item.id === activeAppId}">${item.label}</button>`
+      ).join('');
+
+      const filename = app.filename(p);
+      const relPath = `./ports/${PORT_DIRS[app.id]}/${filename}`;
+      const rawLink = document.getElementById('gen-raw-link');
+      if (rawLink) rawLink.href = relPath;
+
+      document.getElementById('gen-filename').textContent = `${PORT_DIRS[app.id]}/${filename}`;
+      document.getElementById('gen-hint').textContent = app.hint(p);
+
+      // Load the real file from the repository when served over HTTP(S),
+      // falling back to the in-page generator for offline file:// viewing.
+      if (fileCache.has(relPath)) {
+        document.getElementById('gen-code').textContent = fileCache.get(relPath);
+        return;
+      }
+      if (location.protocol === 'http:' || location.protocol === 'https:') {
+        try {
+          const res = await fetch(relPath);
+          if (res.ok) {
+            const text = await res.text();
+            fileCache.set(relPath, text);
+            if (activeAppId === app.id && THEMES[activeTheme] === p) {
+              document.getElementById('gen-code').textContent = text;
+            }
+            return;
+          }
+        } catch (_) {}
+      }
+      document.getElementById('gen-code').textContent = app.build(p);
+    }
+
+    // Static Neutral Strip
+    document.getElementById('neutral-strip').innerHTML = NEUTRALS.map(n =>
+      `<button class="neutral-cell" style="background:${n.hex};color:${n.dark ? '#F4F2EF' : '#171615'}" data-copy="${n.hex}">
+        <span class="n-name">${n.name}</span>
+        <span>${n.hex}</span>
+      </button>`
+    ).join('');
+
+    function setTheme(theme, persist = false) {
+      activeTheme = theme === 'light' ? 'light' : 'dark';
+      document.documentElement.setAttribute('data-theme', activeTheme);
+      const themeMeta = document.getElementById('meta-theme-color');
+      if (themeMeta) themeMeta.setAttribute('content', THEMES[activeTheme].bg);
+      if (persist) {
+        try { localStorage.setItem('essence-theme', activeTheme); } catch (_) {}
+      }
+      document.querySelectorAll('.mode-btn').forEach(btn => {
+        btn.setAttribute('aria-pressed', String(btn.dataset.setTheme === activeTheme));
+      });
+      renderPalette(activeTheme);
+      renderGenerator();
+    }
+
+    // Event bindings
+    document.querySelectorAll('.mode-btn').forEach(btn => {
+      btn.addEventListener('click', () => setTheme(btn.dataset.setTheme, true));
+    });
+
+    document.querySelectorAll('.cat-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        activeCat = btn.dataset.cat;
+        document.querySelectorAll('.cat-btn').forEach(b => b.setAttribute('aria-selected', String(b === btn)));
+        renderGenerator();
+      });
+    });
+
+    document.getElementById('app-pills').addEventListener('click', (e) => {
+      const btn = e.target.closest('[data-app]');
+      if (!btn) return;
+      activeAppId = btn.dataset.app;
+      renderGenerator();
+    });
+
+    document.getElementById('gen-copy-btn').addEventListener('click', () => {
+      const code = document.getElementById('gen-code').textContent;
+      const fname = document.getElementById('gen-filename').textContent;
+      copyText(code, `Copied ${fname}`);
+    });
+
+    document.getElementById('gen-dl-btn').addEventListener('click', () => {
+      const code = document.getElementById('gen-code').textContent;
+      const fname = document.getElementById('gen-filename').textContent.split('/').pop();
+      downloadFile(fname, code);
+    });
+
+    document.addEventListener('click', (e) => {
+      const target = e.target.closest('[data-copy]');
+      if (target) copyText(target.dataset.copy);
+    });
+
+    document.addEventListener('keydown', (e) => {
+      if (e.target.tagName === 'INPUT' || e.target.tagName === 'TEXTAREA') return;
+      if (e.key.toLowerCase() === 't' && !e.metaKey && !e.ctrlKey && !e.altKey) {
+        setTheme(activeTheme === 'dark' ? 'light' : 'dark', true);
+      }
+    });
+
+    document.querySelectorAll('.tab-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        const id = btn.dataset.tab;
+        document.querySelectorAll('.tab-btn').forEach(b => b.setAttribute('aria-selected', String(b === btn)));
+        document.querySelectorAll('.code-pane').forEach(p => p.classList.toggle('active', p.dataset.pane === id));
+      });
+    });
+
+    // Default to dark unless manually switched or set via ?theme=
+    const urlTheme = new URLSearchParams(location.search).get('theme');
+    let savedTheme = null;
+    try { savedTheme = localStorage.getItem('essence-theme'); } catch (_) {}
+    const initialTheme = (urlTheme === 'light' || urlTheme === 'dark')
+      ? urlTheme
+      : (savedTheme === 'light' || savedTheme === 'dark' ? savedTheme : 'dark');
+    setTheme(initialTheme, false);
+  </script>
+</body>
+</html>

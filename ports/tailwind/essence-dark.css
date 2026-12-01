@@ -1,0 +1,20 @@
+/* Essence Dark: Tailwind CSS v4 @theme */
+@theme {
+  --color-es-bg:         #171615;
+  --color-es-panel:      #10100F;
+  --color-es-surface:    #1F1E1C;
+  --color-es-border:     #3C3935;
+  --color-es-strong:     #F4F2EF;
+  --color-es-fg:         #E3E0DC;
+  --color-es-meta:       #A7A29C;
+  --color-es-faint:      #94908A;
+
+  --color-es-violet:     #C0A3FF;
+  --color-es-pink:       #EF93D9;
+  --color-es-red:        #FE8589;
+  --color-es-orange:     #FCA169;
+  --color-es-yellow:     #ECC865;
+  --color-es-lime:       #9DD677;
+  --color-es-cyan:       #60D3E9;
+  --color-es-azure:      #7CBBFC;
+}

@@ -1,0 +1,23 @@
+{
+  "name": "Essence Dark",
+  "background": "#171615",
+  "foreground": "#E3E0DC",
+  "cursorColor": "#C0A3FF",
+  "selectionBackground": "#2B2636",
+  "black": "#171615",
+  "red": "#FE8589",
+  "green": "#9DD677",
+  "yellow": "#ECC865",
+  "blue": "#7CBBFC",
+  "purple": "#C0A3FF",
+  "cyan": "#60D3E9",
+  "white": "#E3E0DC",
+  "brightBlack": "#746F6A",
+  "brightRed": "#FCA169",
+  "brightGreen": "#B1E28F",
+  "brightYellow": "#F4D680",
+  "brightBlue": "#96CAFD",
+  "brightPurple": "#EF93D9",
+  "brightCyan": "#80DFEF",
+  "brightWhite": "#F4F2EF"
+}
