@@ -670,6 +670,16 @@
       font-size: 0.78rem;
       color: var(--violet);
     }
+    .hex-swatch {
+      display: inline-block;
+      width: 0.72em;
+      height: 0.72em;
+      border-radius: 2px;
+      margin-right: 0.3em;
+      vertical-align: -0.08em;
+      border: 1px solid rgba(128, 128, 128, 0.35);
+      user-select: none;
+    }
 
     .gen-toolbar {
       display: flex;
@@ -2095,7 +2105,7 @@ violet <span class="tok-op">=</span> <span class="tok-type">Oklch</span><span cl
       document.getElementById('gen-hint').textContent = app.hints[activeTheme];
 
       if (fileCache.has(relPath)) {
-        document.getElementById('gen-code').textContent = fileCache.get(relPath);
+        setConfigOutput(fileCache.get(relPath), fileInfo.filename);
         return;
       }
       if (location.protocol === 'http:' || location.protocol === 'https:') {
@@ -2105,13 +2115,141 @@ violet <span class="tok-op">=</span> <span class="tok-type">Oklch</span><span cl
             const text = await res.text();
             fileCache.set(relPath, text);
             if (activeAppId === app.id && THEMES[activeTheme] === p) {
-              document.getElementById('gen-code').textContent = text;
+              setConfigOutput(text, fileInfo.filename);
             }
             return;
           }
         } catch (_) {}
       }
-      document.getElementById('gen-code').textContent = `# Open via HTTP(S) or view the raw file at:\n# https://raw.githubusercontent.com/jaltez/essence/main/${fileInfo.path}`;
+      setConfigOutput(`# Open via HTTP(S) or view the raw file at:\n# https://raw.githubusercontent.com/jaltez/essence/main/${fileInfo.path}`, fileInfo.filename);
+    }
+
+    let currentRawConfig = '';
+
+    function escHtml(s) {
+      return s.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
+    }
+
+    function addHexSwatches(escaped) {
+      return escaped.replace(/#[0-9a-fA-F]{6}\b/g, m =>
+        `<span class="hex-swatch" style="background:${m}" aria-hidden="true"></span>${m}`
+      );
+    }
+
+    function highlightConfig(text, filename) {
+      const ext = filename.includes('.') ? filename.split('.').pop().toLowerCase() : 'conf';
+
+      if (ext === 'json') {
+        return escHtml(text).replace(
+          /("(?:\\.|[^"\\])*")(\s*:)?|\b(true|false|null)\b|(-?\b\d+(?:\.\d+)?\b)|([{}\[\],])/g,
+          (m, str, colon, kw, num, punct) => {
+            if (str) {
+              if (colon) return `<span class="tok-attr">${str}</span><span class="tok-punct">${colon}</span>`;
+              return `<span class="tok-str">${addHexSwatches(str)}</span>`;
+            }
+            if (kw) return `<span class="tok-kw">${kw}</span>`;
+            if (num) return `<span class="tok-num">${num}</span>`;
+            if (punct) return `<span class="tok-punct">${punct}</span>`;
+            return m;
+          }
+        );
+      }
+
+      if (ext === 'css') {
+        return escHtml(text).replace(
+          /(\/\*[\s\S]*?\*\/)|(@theme|:root)|(--[a-zA-Z0-9-]+)(\s*:)|(#[0-9a-fA-F]{6}\b)|([{};])/g,
+          (m, cmt, kw, prop, colon, hex, punct) => {
+            if (cmt) return `<span class="tok-comment">${cmt}</span>`;
+            if (kw) return `<span class="tok-kw">${kw}</span>`;
+            if (prop) return `<span class="tok-attr">${prop}</span><span class="tok-punct">${colon}</span>`;
+            if (hex) return `<span class="tok-str">${addHexSwatches(hex)}</span>`;
+            if (punct) return `<span class="tok-punct">${punct}</span>`;
+            return m;
+          }
+        );
+      }
+
+      if (ext === 'tmtheme' || ext === 'itermcolors') {
+        return text.split('\n').map(line => {
+          const e = escHtml(line);
+          if (/^\s*&lt;[?!]/.test(e)) return `<span class="tok-comment">${e}</span>`;
+          return e.replace(
+            /(&lt;\/?[a-zA-Z0-9_-]+(?:\s+[^&]*)?&gt;)|(#[0-9a-fA-F]{6}\b)|(\b\d+\.\d+\b)/g,
+            (m, tag, hex, num) => {
+              if (tag) return `<span class="tok-type">${tag}</span>`;
+              if (hex) return `<span class="tok-str">${addHexSwatches(hex)}</span>`;
+              if (num) return `<span class="tok-num">${num}</span>`;
+              return m;
+            }
+          );
+        }).join('\n');
+      }
+
+      if (ext === 'lua') {
+        return text.split('\n').map(line => {
+          const idx = line.indexOf('--');
+          const code = idx >= 0 ? line.slice(0, idx) : line;
+          const cmt = idx >= 0 ? `<span class="tok-comment">${escHtml(line.slice(idx))}</span>` : '';
+          const hl = escHtml(code).replace(
+            /("(?:\\.|[^"\\])*")|\b(local|if|then|end|function|true|false|return)\b|\b([a-zA-Z_]\w*)(?=\()|\b(\d+)\b|([=])/g,
+            (m, str, kw, fn, num, op) => {
+              if (str) return `<span class="tok-str">${addHexSwatches(str)}</span>`;
+              if (kw) return `<span class="tok-kw">${kw}</span>`;
+              if (fn) return `<span class="tok-fn">${fn}</span>`;
+              if (num) return `<span class="tok-num">${num}</span>`;
+              if (op) return `<span class="tok-op">${op}</span>`;
+              return m;
+            }
+          );
+          return hl + cmt;
+        }).join('\n');
+      }
+
+      if (ext === 'yaml') {
+        return text.split('\n').map(line => {
+          if (/^\s*#/.test(line)) return `<span class="tok-comment">${escHtml(line)}</span>`;
+          const m = line.match(/^(\s*)([a-zA-Z0-9_.-]+)(:)(.*)$/);
+          if (!m) return escHtml(line);
+          const [, ind, key, colon, rest] = m;
+          const hlRest = escHtml(rest).replace(
+            /("(?:\\.|[^"\\])*")|(#[0-9a-fA-F]{6}\b)/g,
+            (s) => `<span class="tok-str">${addHexSwatches(s)}</span>`
+          );
+          return `${ind}<span class="tok-attr">${escHtml(key)}</span><span class="tok-punct">${colon}</span>${hlRest}`;
+        }).join('\n');
+      }
+
+      // TOML, Kitty .conf, Ghostty
+      return text.split('\n').map(line => {
+        if (/^\s*#/.test(line)) return `<span class="tok-comment">${escHtml(line)}</span>`;
+        if (/^\s*\[[^\]]+\]\s*$/.test(line)) return `<span class="tok-kw">${escHtml(line)}</span>`;
+        const eq = line.match(/^(\s*)("[^"]+"|[a-zA-Z0-9_.-]+)(\s*=\s*)(.*)$/);
+        if (eq) {
+          const [, ind, key, sep, val] = eq;
+          const hlVal = escHtml(val).replace(
+            /("(?:\\.|[^"\\])*")|(#[0-9a-fA-F]{6}\b)|\b(true|false)\b|\b(\d+)\b/g,
+            (m, str, hex, kw, num) => {
+              if (str) return `<span class="tok-str">${addHexSwatches(str)}</span>`;
+              if (hex) return `<span class="tok-str">${addHexSwatches(hex)}</span>`;
+              if (kw) return `<span class="tok-kw">${kw}</span>`;
+              if (num) return `<span class="tok-num">${num}</span>`;
+              return m;
+            }
+          );
+          return `${ind}<span class="tok-attr">${escHtml(key)}</span><span class="tok-op">${escHtml(sep)}</span>${hlVal}`;
+        }
+        const sp = line.match(/^(\s*)([a-zA-Z0-9_.-]+)(\s+)(#[0-9a-fA-F]{6}\b.*)$/);
+        if (sp) {
+          const [, ind, key, gap, val] = sp;
+          return `${ind}<span class="tok-attr">${escHtml(key)}</span>${gap}<span class="tok-str">${addHexSwatches(escHtml(val))}</span>`;
+        }
+        return escHtml(line).replace(/("(?:\\.|[^"\\])*")/g, s => `<span class="tok-str">${addHexSwatches(s)}</span>`);
+      }).join('\n');
+    }
+
+    function setConfigOutput(text, filename) {
+      currentRawConfig = text;
+      document.getElementById('gen-code').innerHTML = highlightConfig(text, filename);
     }
 
     // Static Neutral Strip
@@ -2176,15 +2314,13 @@ violet <span class="tok-op">=</span> <span class="tok-type">Oklch</span><span cl
     });
 
     document.getElementById('gen-copy-btn').addEventListener('click', () => {
-      const code = document.getElementById('gen-code').textContent;
       const fname = document.getElementById('gen-filename').textContent;
-      copyText(code, `Copied ${fname}`);
+      copyText(currentRawConfig, `Copied ${fname}`);
     });
 
     document.getElementById('gen-dl-btn').addEventListener('click', () => {
-      const code = document.getElementById('gen-code').textContent;
       const fname = document.getElementById('gen-filename').textContent.split('/').pop();
-      downloadFile(fname, code);
+      downloadFile(fname, currentRawConfig);
     });
 
     document.addEventListener('click', (e) => {
