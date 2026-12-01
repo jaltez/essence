@@ -4,7 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Essence, an OKLCH dark and light color scheme for editors and terminals</title>
-  <meta name="description" content="Essence is a warm graphite and warm paper color scheme calibrated in OKLCH with WCAG AA and APCA contrast floors. Download ready-to-use configs for VS Code, Neovim, Helix, Zed, Ghostty, Kitty, Alacritty, WezTerm, Windows Terminal, iTerm2, CSS, and Tailwind." />
+  <meta name="description" content="Essence is a warm graphite and warm paper color scheme calibrated in OKLCH with WCAG AA and APCA contrast floors. Download ready-to-use configs for Ghostty, Kitty, Alacritty, WezTerm, Codex CLI, Claude Code, Pi, omp, OpenCode, Crush, Herdr, Hermes, Goose, VS Code, Neovim, Helix, Zed, CSS, and Tailwind." />
   <meta name="author" content="Javier Altez" />
   <meta name="robots" content="index, follow" />
   <meta name="color-scheme" content="dark light" />
@@ -13,11 +13,11 @@
   <meta property="og:type" content="website" />
   <meta property="og:site_name" content="Essence" />
   <meta property="og:url" content="https://jaltez.github.io/essence/" />
-  <meta property="og:title" content="Essence, an OKLCH dark and light color scheme for editors and terminals" />
-  <meta property="og:description" content="Warm graphite dark mode and warm paper light mode calibrated in OKLCH. Get color scheme configs for 14 editors, terminals, and web tools." />
+  <meta property="og:title" content="Essence, an OKLCH dark and light color scheme for terminals, AI agents, and editors" />
+  <meta property="og:description" content="Warm graphite dark mode and warm paper light mode calibrated in OKLCH. Get color scheme configs for 22 terminals, AI coding agents, editors, and web tools." />
   <meta name="twitter:card" content="summary" />
   <meta name="twitter:title" content="Essence, an OKLCH dark and light color scheme" />
-  <meta name="twitter:description" content="Warm graphite and warm paper color scheme calibrated in OKLCH, with downloadable configs for 14 editors and terminals." />
+  <meta name="twitter:description" content="Warm graphite and warm paper color scheme calibrated in OKLCH, with downloadable configs for 22 terminals, AI agents, and editors." />
   <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='1' y2='0'%3E%3Cstop offset='0%25' stop-color='%23C0A3FF'/%3E%3Cstop offset='50%25' stop-color='%23EF93D9'/%3E%3Cstop offset='100%25' stop-color='%23FCA169'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='64' height='64' rx='14' fill='%23171615'/%3E%3Crect x='10' y='22' width='44' height='20' rx='10' fill='url(%23g)'/%3E%3C/svg%3E" />
   <script type="application/ld+json">
   {
@@ -27,7 +27,7 @@
         "@type": "WebPage",
         "name": "Essence, an OKLCH dark and light color scheme for editors and terminals",
         "url": "https://jaltez.github.io/essence/",
-        "description": "Warm graphite dark mode and warm paper light mode calibrated in OKLCH with WCAG AA and APCA contrast floors, with downloadable config files for 14 editors, terminals, and web tools.",
+        "description": "Warm graphite dark mode and warm paper light mode calibrated in OKLCH with WCAG AA and APCA contrast floors, with downloadable config files for 22 terminals, AI coding agents, editors, and web tools.",
         "inLanguage": "en",
         "author": {
           "@type": "Person",
@@ -56,7 +56,7 @@
           "OKLCH-calibrated dark and light palettes",
           "WCAG AA and APCA Lc >= 55 contrast floor",
           "100 percent sRGB in-gamut tokens",
-          "Downloadable config files for VS Code, Neovim, Helix, Zed, Ghostty, Kitty, Alacritty, WezTerm, Windows Terminal, iTerm2, CSS, Tailwind CSS v4, and ka CLI"
+          "Downloadable config files for Ghostty, Kitty, Alacritty, WezTerm, Windows Terminal, iTerm2, Codex CLI, Claude Code, Pi, Oh My Pi, OpenCode, Crush, Herdr, Hermes, Goose CLI, VS Code, Neovim, Helix, Zed, CSS, and Tailwind CSS v4"
         ]
       }
     ]
@@ -630,6 +630,47 @@
       font-weight: 500;
     }
 
+    .gen-cats-right {
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+      flex-wrap: wrap;
+    }
+    .gen-search {
+      background: var(--bg);
+      color: var(--strong);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-sm);
+      padding: 0.34rem 0.65rem;
+      font-family: var(--font-sans);
+      font-size: 0.8rem;
+      width: 200px;
+      transition: border-color 140ms ease;
+    }
+    .gen-search::placeholder { color: var(--faint); }
+    .gen-search:focus {
+      outline: none;
+      border-color: var(--border-focus);
+      box-shadow: 0 0 0 2px color-mix(in srgb, var(--violet) 20%, transparent);
+    }
+    .gen-empty {
+      font-size: 0.82rem;
+      color: var(--meta);
+      padding: 0.25rem 0;
+    }
+    .gen-note {
+      display: none;
+      font-size: 0.8rem;
+      color: var(--meta);
+      padding-top: 0.25rem;
+    }
+    .gen-note.show { display: block; }
+    .gen-note code {
+      font-family: var(--font-mono);
+      font-size: 0.78rem;
+      color: var(--violet);
+    }
+
     .gen-toolbar {
       display: flex;
       align-items: center;
@@ -1061,8 +1102,8 @@
           <h1 id="hero-title">Essence</h1>
           <p class="hero-lead">
             A warm graphite and warm paper color scheme calibrated in OKLCH for
-            code editors and terminals. Get ready-to-use dark and light configs
-            for 14 apps below.
+            terminals, AI coding agents, and editors. Get ready-to-use dark and
+            light configs for 22 apps below.
           </p>
           <div class="hero-actions">
             <a class="btn btn-primary" href="#configs">Get app configs</a>
@@ -1137,21 +1178,28 @@
     <!-- SECTION 2: APP CONFIGS -->
     <section id="configs" aria-labelledby="configs-title">
       <div class="section-head">
-        <h2 id="configs-title">Color scheme configs for editors and terminals</h2>
-        <p>Copy or download configuration files for VS Code, Neovim, Helix, Zed, Ghostty, Kitty, Alacritty, WezTerm, Windows Terminal, iTerm2, CSS, Tailwind, and ka.</p>
+        <h2 id="configs-title">Color scheme configs for terminals, AI agents, and editors</h2>
+        <p>Copy or download configuration files for 22 apps. Essence is built into <code>ka</code> by default.</p>
       </div>
 
       <div class="gen-shell">
         <div class="gen-controls">
           <div class="gen-cats">
             <div class="cat-tabs" role="tablist" aria-label="Application categories">
-              <button class="cat-btn" role="tab" aria-selected="true" data-cat="editors">Editors and IDEs</button>
-              <button class="cat-btn" role="tab" aria-selected="false" data-cat="terminals">Terminals</button>
-              <button class="cat-btn" role="tab" aria-selected="false" data-cat="web">Web and CLI</button>
+              <button class="cat-btn" role="tab" aria-selected="true" data-cat="terminals">Terminals</button>
+              <button class="cat-btn" role="tab" aria-selected="false" data-cat="agents">AI &amp; Agents</button>
+              <button class="cat-btn" role="tab" aria-selected="false" data-cat="editors">Editors &amp; IDEs</button>
+              <button class="cat-btn" role="tab" aria-selected="false" data-cat="web">Web</button>
             </div>
-            <span style="font-family: var(--font-mono); font-size: 0.76rem; color: var(--meta);" id="gen-polarity-badge"></span>
+            <div class="gen-cats-right">
+              <input class="gen-search" id="gen-search" type="search" placeholder="Filter 22 apps..." aria-label="Filter app configurations" autocomplete="off" />
+              <span style="font-family: var(--font-mono); font-size: 0.76rem; color: var(--meta);" id="gen-polarity-badge"></span>
+            </div>
           </div>
           <div class="app-pills" id="app-pills" role="group" aria-label="Target applications"></div>
+          <div class="gen-note" id="gen-agents-note">
+            Note: Essence is built into <code>ka</code> by default, so no separate config file is needed.
+          </div>
         </div>
 
         <div class="gen-toolbar">
@@ -1484,614 +1532,421 @@ violet <span class="tok-op">=</span> <span class="tok-type">Oklch</span><span cl
     ];
 
     /* =========================================================================
-       ON-THE-FLY CONFIG GENERATORS
+       PORT MANIFEST (synced from ports/manifest.json)
        ========================================================================= */
-    function hexToRgbFloat(hex) {
-      const h = hex.replace('#', '');
-      return [0, 2, 4].map(i => (parseInt(h.slice(i, i + 2), 16) / 255).toFixed(6));
+    const PORTS_MANIFEST = {
+  "terminals": [
+    {
+      "id": "ghostty",
+      "label": "Ghostty",
+      "files": {
+        "dark": {
+          "filename": "essence-dark",
+          "path": "ports/ghostty/essence-dark"
+        },
+        "light": {
+          "filename": "essence-light",
+          "path": "ports/ghostty/essence-light"
+        }
+      },
+      "hints": {
+        "dark": "Save to ~/.config/ghostty/themes/essence-dark and set theme = essence-dark",
+        "light": "Save to ~/.config/ghostty/themes/essence-light and set theme = essence-light"
+      }
+    },
+    {
+      "id": "kitty",
+      "label": "Kitty",
+      "files": {
+        "dark": {
+          "filename": "essence-dark.conf",
+          "path": "ports/kitty/essence-dark.conf"
+        },
+        "light": {
+          "filename": "essence-light.conf",
+          "path": "ports/kitty/essence-light.conf"
+        }
+      },
+      "hints": {
+        "dark": "Save to ~/.config/kitty/themes/essence-dark.conf and add include themes/essence-dark.conf",
+        "light": "Save to ~/.config/kitty/themes/essence-light.conf and add include themes/essence-light.conf"
+      }
+    },
+    {
+      "id": "alacritty",
+      "label": "Alacritty",
+      "files": {
+        "dark": {
+          "filename": "essence-dark.toml",
+          "path": "ports/alacritty/essence-dark.toml"
+        },
+        "light": {
+          "filename": "essence-light.toml",
+          "path": "ports/alacritty/essence-light.toml"
+        }
+      },
+      "hints": {
+        "dark": "Import in ~/.config/alacritty/alacritty.toml via general.import = [\"essence-dark.toml\"]",
+        "light": "Import in ~/.config/alacritty/alacritty.toml via general.import = [\"essence-light.toml\"]"
+      }
+    },
+    {
+      "id": "wezterm",
+      "label": "WezTerm",
+      "files": {
+        "dark": {
+          "filename": "essence-dark.toml",
+          "path": "ports/wezterm/essence-dark.toml"
+        },
+        "light": {
+          "filename": "essence-light.toml",
+          "path": "ports/wezterm/essence-light.toml"
+        }
+      },
+      "hints": {
+        "dark": "Save to ~/.config/wezterm/colors/essence-dark.toml and set config.color_scheme = \"Essence Dark\"",
+        "light": "Save to ~/.config/wezterm/colors/essence-light.toml and set config.color_scheme = \"Essence Light\""
+      }
+    },
+    {
+      "id": "wt",
+      "label": "Windows Terminal",
+      "files": {
+        "dark": {
+          "filename": "essence-dark.json",
+          "path": "ports/windows-terminal/essence-dark.json"
+        },
+        "light": {
+          "filename": "essence-light.json",
+          "path": "ports/windows-terminal/essence-light.json"
+        }
+      },
+      "hints": {
+        "dark": "Paste into the \"schemes\" array in Windows Terminal settings.json",
+        "light": "Paste into the \"schemes\" array in Windows Terminal settings.json"
+      }
+    },
+    {
+      "id": "iterm2",
+      "label": "iTerm2",
+      "files": {
+        "dark": {
+          "filename": "Essence-Dark.itermcolors",
+          "path": "ports/iterm2/Essence-Dark.itermcolors"
+        },
+        "light": {
+          "filename": "Essence-Light.itermcolors",
+          "path": "ports/iterm2/Essence-Light.itermcolors"
+        }
+      },
+      "hints": {
+        "dark": "Download and import in iTerm2 under Settings, Profiles, Colors",
+        "light": "Download and import in iTerm2 under Settings, Profiles, Colors"
+      }
     }
-
-    function itermEntry(key, hex) {
-      const [r, g, b] = hexToRgbFloat(hex);
-      return `  <key>${key}</key>
-  <dict>
-    <key>Color Space</key><string>sRGB</string>
-    <key>Red Component</key><real>${r}</real>
-    <key>Green Component</key><real>${g}</real>
-    <key>Blue Component</key><real>${b}</real>
-  </dict>`;
+  ],
+  "agents": [
+    {
+      "id": "codex",
+      "label": "Codex CLI",
+      "files": {
+        "dark": {
+          "filename": "essence-dark.tmTheme",
+          "path": "ports/codex/essence-dark.tmTheme"
+        },
+        "light": {
+          "filename": "essence-light.tmTheme",
+          "path": "ports/codex/essence-light.tmTheme"
+        }
+      },
+      "hints": {
+        "dark": "Save to ~/.codex/themes/essence-dark.tmTheme and run /theme or set theme = \"essence-dark\" under [tui] in ~/.codex/config.toml",
+        "light": "Save to ~/.codex/themes/essence-light.tmTheme and run /theme or set theme = \"essence-light\" under [tui] in ~/.codex/config.toml"
+      }
+    },
+    {
+      "id": "claude",
+      "label": "Claude Code",
+      "files": {
+        "dark": {
+          "filename": "essence-dark.json",
+          "path": "ports/claude/essence-dark.json"
+        },
+        "light": {
+          "filename": "essence-light.json",
+          "path": "ports/claude/essence-light.json"
+        }
+      },
+      "hints": {
+        "dark": "Save to ~/.claude/themes/essence-dark.json and select \"Essence Dark\" via /theme",
+        "light": "Save to ~/.claude/themes/essence-light.json and select \"Essence Light\" via /theme"
+      }
+    },
+    {
+      "id": "pi",
+      "label": "Pi",
+      "files": {
+        "dark": {
+          "filename": "essence-dark.json",
+          "path": "ports/pi/essence-dark.json"
+        },
+        "light": {
+          "filename": "essence-light.json",
+          "path": "ports/pi/essence-light.json"
+        }
+      },
+      "hints": {
+        "dark": "Save to ~/.pi/agent/themes/essence-dark.json and run pi --use-theme essence-dark",
+        "light": "Save to ~/.pi/agent/themes/essence-light.json and run pi --use-theme essence-light"
+      }
+    },
+    {
+      "id": "omp",
+      "label": "Oh My Pi (omp)",
+      "files": {
+        "dark": {
+          "filename": "essence-dark.json",
+          "path": "ports/omp/essence-dark.json"
+        },
+        "light": {
+          "filename": "essence-light.json",
+          "path": "ports/omp/essence-light.json"
+        }
+      },
+      "hints": {
+        "dark": "Save to ~/.omp/agent/themes/essence-dark.json and select \"essence-dark\" in /settings",
+        "light": "Save to ~/.omp/agent/themes/essence-light.json and select \"essence-light\" in /settings"
+      }
+    },
+    {
+      "id": "opencode",
+      "label": "OpenCode",
+      "files": {
+        "dark": {
+          "filename": "essence-dark.json",
+          "path": "ports/opencode/essence-dark.json"
+        },
+        "light": {
+          "filename": "essence-light.json",
+          "path": "ports/opencode/essence-light.json"
+        }
+      },
+      "hints": {
+        "dark": "Save to ~/.config/opencode/themes/essence-dark.json and select \"essence-dark\" via /theme",
+        "light": "Save to ~/.config/opencode/themes/essence-light.json and select \"essence-light\" via /theme"
+      }
+    },
+    {
+      "id": "crush",
+      "label": "Crush",
+      "files": {
+        "dark": {
+          "filename": "essence-dark.json",
+          "path": "ports/crush/essence-dark.json"
+        },
+        "light": {
+          "filename": "essence-light.json",
+          "path": "ports/crush/essence-light.json"
+        }
+      },
+      "hints": {
+        "dark": "Save to ~/.config/crush/themes/essence-dark.json and pick \"essence-dark\" via ctrl+p Themes",
+        "light": "Save to ~/.config/crush/themes/essence-light.json and pick \"essence-light\" via ctrl+p Themes"
+      }
+    },
+    {
+      "id": "herdr",
+      "label": "Herdr",
+      "files": {
+        "dark": {
+          "filename": "essence-dark.toml",
+          "path": "ports/herdr/essence-dark.toml"
+        },
+        "light": {
+          "filename": "essence-light.toml",
+          "path": "ports/herdr/essence-light.toml"
+        }
+      },
+      "hints": {
+        "dark": "Paste into ~/.config/herdr/config.toml and run herdr server reload-config",
+        "light": "Paste into ~/.config/herdr/config.toml and run herdr server reload-config"
+      }
+    },
+    {
+      "id": "hermes",
+      "label": "Hermes",
+      "files": {
+        "dark": {
+          "filename": "essence-dark.yaml",
+          "path": "ports/hermes/essence-dark.yaml"
+        },
+        "light": {
+          "filename": "essence-light.yaml",
+          "path": "ports/hermes/essence-light.yaml"
+        }
+      },
+      "hints": {
+        "dark": "Save to ~/.hermes/skins/essence-dark.yaml and run /skin essence-dark",
+        "light": "Save to ~/.hermes/skins/essence-light.yaml and run /skin essence-light"
+      }
+    },
+    {
+      "id": "goose",
+      "label": "Goose CLI",
+      "files": {
+        "dark": {
+          "filename": "essence-dark.tmTheme",
+          "path": "ports/goose/essence-dark.tmTheme"
+        },
+        "light": {
+          "filename": "essence-light.tmTheme",
+          "path": "ports/goose/essence-light.tmTheme"
+        }
+      },
+      "hints": {
+        "dark": "Save to $(bat --config-dir)/themes/essence-dark.tmTheme, run bat cache --build, and set goose_cli_dark_theme: \"essence-dark\" in ~/.config/goose/config.yaml",
+        "light": "Save to $(bat --config-dir)/themes/essence-light.tmTheme, run bat cache --build, and set goose_cli_light_theme: \"essence-light\" in ~/.config/goose/config.yaml"
+      }
     }
-
-    const GENERATORS = {
-      editors: [
-        {
-          id: 'vscode',
-          label: 'VS Code',
-          filename: p => `${p.slug}-color-theme.json`,
-          hint: p => `Place inside a VS Code theme extension or reference via workbench.colorCustomizations`,
-          build: p => JSON.stringify({
-            $schema: 'vscode://schemas/color-theme',
-            name: p.name,
-            type: p.type,
-            semanticHighlighting: true,
-            colors: {
-              'editor.background': p.bg,
-              'editor.foreground': p.fg,
-              'editor.lineHighlightBackground': p.bgHover,
-              'editor.selectionBackground': p.bgSelect,
-              'editorCursor.foreground': p.violet,
-              'editorLineNumber.foreground': p.faint,
-              'editorLineNumber.activeForeground': p.strong,
-              'editorIndentGuide.background1': p.borderQuiet,
-              'editorIndentGuide.activeBackground1': p.border,
-              'sideBar.background': p.bgPanel,
-              'sideBar.foreground': p.dim,
-              'sideBar.border': p.borderQuiet,
-              'activityBar.background': p.bgPanel,
-              'activityBar.foreground': p.strong,
-              'activityBar.inactiveForeground': p.faint,
-              'activityBarBadge.background': p.violet,
-              'activityBarBadge.foreground': p.chipFg,
-              'titleBar.activeBackground': p.bgPanel,
-              'titleBar.activeForeground': p.fg,
-              'statusBar.background': p.bgPanel,
-              'statusBar.foreground': p.meta,
-              'statusBar.border': p.borderQuiet,
-              'tab.activeBackground': p.bg,
-              'tab.activeForeground': p.strong,
-              'tab.inactiveBackground': p.bgPanel,
-              'tab.inactiveForeground': p.meta,
-              'tab.activeBorderTop': p.violet,
-              'panel.background': p.bgPanel,
-              'panel.border': p.borderQuiet,
-              'focusBorder': p.borderFocus,
-              'input.background': p.bg,
-              'input.border': p.border,
-              'input.foreground': p.strong,
-              'button.background': p.violet,
-              'button.foreground': p.chipFg,
-              'list.activeSelectionBackground': p.bgSelect,
-              'list.activeSelectionForeground': p.strong,
-              'list.hoverBackground': p.bgHover,
-              'diffEditor.insertedTextBackground': p.bgOkTint,
-              'diffEditor.removedTextBackground': p.bgErrTint,
-              'gitDecoration.addedResourceForeground': p.lime,
-              'gitDecoration.modifiedResourceForeground': p.orange,
-              'gitDecoration.deletedResourceForeground': p.red,
-              'terminal.background': p.bgPanel,
-              'terminal.foreground': p.fg,
-              'terminal.ansiBlack': p.ansi[0],
-              'terminal.ansiRed': p.ansi[1],
-              'terminal.ansiGreen': p.ansi[2],
-              'terminal.ansiYellow': p.ansi[3],
-              'terminal.ansiBlue': p.ansi[4],
-              'terminal.ansiMagenta': p.ansi[5],
-              'terminal.ansiCyan': p.ansi[6],
-              'terminal.ansiWhite': p.ansi[7],
-              'terminal.ansiBrightBlack': p.ansi[8],
-              'terminal.ansiBrightRed': p.ansi[9],
-              'terminal.ansiBrightGreen': p.ansi[10],
-              'terminal.ansiBrightYellow': p.ansi[11],
-              'terminal.ansiBrightBlue': p.ansi[12],
-              'terminal.ansiBrightMagenta': p.ansi[13],
-              'terminal.ansiBrightCyan': p.ansi[14],
-              'terminal.ansiBrightWhite': p.ansi[15],
-            },
-            tokenColors: [
-              { scope: ['comment', 'punctuation.definition.comment'], settings: { foreground: p.faint, fontStyle: 'italic' } },
-              { scope: ['keyword', 'storage.type', 'storage.modifier'], settings: { foreground: p.violet } },
-              { scope: ['entity.name.function', 'support.function'], settings: { foreground: p.cyan } },
-              { scope: ['entity.name.type', 'entity.name.class', 'support.type'], settings: { foreground: p.azure } },
-              { scope: ['string', 'markup.inline.raw.string'], settings: { foreground: p.lime } },
-              { scope: ['constant.numeric', 'constant.language', 'constant.character'], settings: { foreground: p.orange } },
-              { scope: ['keyword.operator', 'punctuation.accessor'], settings: { foreground: p.pink } },
-              { scope: ['entity.other.attribute-name', 'meta.decorator'], settings: { foreground: p.yellow } },
-              { scope: ['invalid', 'invalid.illegal'], settings: { foreground: p.red } },
-              { scope: ['markup.heading'], settings: { foreground: p.violet, fontStyle: 'bold' } },
-              { scope: ['markup.bold'], settings: { foreground: p.strong, fontStyle: 'bold' } },
-            ],
-          }, null, 2),
+  ],
+  "editors": [
+    {
+      "id": "vscode",
+      "label": "VS Code",
+      "files": {
+        "dark": {
+          "filename": "essence-dark-color-theme.json",
+          "path": "ports/vscode/essence-dark-color-theme.json"
         },
-        {
-          id: 'neovim',
-          label: 'Neovim',
-          filename: p => `${p.slug}.lua`,
-          hint: p => `Save to ~/.config/nvim/colors/${p.slug}.lua then run :colorscheme ${p.slug}`,
-          build: p => `-- ${p.name} for Neovim
-vim.cmd("hi clear")
-if vim.fn.exists("syntax_on") == 1 then vim.cmd("syntax reset") end
-vim.o.termguicolors = true
-vim.o.background = "${p.type}"
-vim.g.colors_name = "${p.slug}"
-
-local c = {
-  bg = "${p.bg}", bg_panel = "${p.bgPanel}", bg_surface = "${p.bgSurface}",
-  bg_hover = "${p.bgHover}", bg_select = "${p.bgSelect}",
-  bg_ok = "${p.bgOkTint}", bg_err = "${p.bgErrTint}", bg_warn = "${p.bgWarnTint}",
-  strong = "${p.strong}", fg = "${p.fg}", dim = "${p.dim}", meta = "${p.meta}", faint = "${p.faint}",
-  border = "${p.border}", border_quiet = "${p.borderQuiet}",
-  violet = "${p.violet}", pink = "${p.pink}", red = "${p.red}", orange = "${p.orange}",
-  yellow = "${p.yellow}", lime = "${p.lime}", cyan = "${p.cyan}", azure = "${p.azure}",
-}
-
-local hi = function(group, opts) vim.api.nvim_set_hl(0, group, opts) end
-
--- UI
-hi("Normal",       { fg = c.fg, bg = c.bg })
-hi("NormalFloat",  { fg = c.fg, bg = c.bg_surface })
-hi("FloatBorder",  { fg = c.border, bg = c.bg_surface })
-hi("CursorLine",   { bg = c.bg_hover })
-hi("Visual",       { bg = c.bg_select })
-hi("LineNr",       { fg = c.faint })
-hi("CursorLineNr", { fg = c.strong, bold = true })
-hi("StatusLine",   { fg = c.meta, bg = c.bg_panel })
-hi("WinSeparator", { fg = c.border_quiet })
-hi("Search",       { fg = c.bg, bg = c.yellow })
-hi("IncSearch",    { fg = c.bg, bg = c.orange })
-hi("Pmenu",        { fg = c.dim, bg = c.bg_surface })
-hi("PmenuSel",     { fg = c.strong, bg = c.bg_select, bold = true })
-
--- Syntax & Treesitter
-hi("Comment",      { fg = c.faint, italic = true })
-hi("Keyword",      { fg = c.violet })
-hi("Statement",    { fg = c.violet })
-hi("Function",     { fg = c.cyan })
-hi("Type",         { fg = c.azure })
-hi("String",       { fg = c.lime })
-hi("Number",       { fg = c.orange })
-hi("Constant",     { fg = c.orange })
-hi("Operator",     { fg = c.pink })
-hi("PreProc",      { fg = c.yellow })
-hi("Identifier",   { fg = c.fg })
-hi("Delimiter",    { fg = c.meta })
-hi("Error",        { fg = c.red, bold = true })
-
-hi("@comment",     { link = "Comment" })
-hi("@keyword",     { link = "Keyword" })
-hi("@function",    { link = "Function" })
-hi("@type",        { link = "Type" })
-hi("@string",      { link = "String" })
-hi("@number",      { link = "Number" })
-hi("@operator",    { link = "Operator" })
-hi("@attribute",   { fg = c.yellow })
-hi("@variable",    { fg = c.fg })
-
--- Diagnostics & Diff
-hi("DiagnosticError", { fg = c.red })
-hi("DiagnosticWarn",  { fg = c.yellow })
-hi("DiagnosticInfo",  { fg = c.azure })
-hi("DiagnosticHint",  { fg = c.cyan })
-hi("DiffAdd",         { bg = c.bg_ok })
-hi("DiffDelete",      { bg = c.bg_err })
-hi("DiffChange",      { bg = c.bg_warn })
-
--- Terminal ANSI 0 to 15
-${p.ansi.map((hex, i) => `vim.g.terminal_color_${i} = "${hex}"`).join('\n')}`,
+        "light": {
+          "filename": "essence-light-color-theme.json",
+          "path": "ports/vscode/essence-light-color-theme.json"
+        }
+      },
+      "hints": {
+        "dark": "Place inside a VS Code theme extension or reference via workbench.colorCustomizations",
+        "light": "Place inside a VS Code theme extension or reference via workbench.colorCustomizations"
+      }
+    },
+    {
+      "id": "neovim",
+      "label": "Neovim",
+      "files": {
+        "dark": {
+          "filename": "essence-dark.lua",
+          "path": "ports/neovim/essence-dark.lua"
         },
-        {
-          id: 'helix',
-          label: 'Helix',
-          filename: p => `${p.slug}.toml`,
-          hint: p => `Save to ~/.config/helix/themes/${p.slug}.toml and set theme = "${p.slug}" in config.toml`,
-          build: p => `# ${p.name} for Helix
-
-"ui.background" = { bg = "bg" }
-"ui.text" = { fg = "fg" }
-"ui.text.focus" = { fg = "strong", modifiers = ["bold"] }
-"ui.cursor" = { fg = "chip_fg", bg = "violet" }
-"ui.cursorline.primary" = { bg = "bg_hover" }
-"ui.selection" = { bg = "bg_select" }
-"ui.linenr" = { fg = "faint" }
-"ui.linenr.selected" = { fg = "strong" }
-"ui.statusline" = { fg = "meta", bg = "bg_panel" }
-"ui.statusline.normal" = { fg = "chip_fg", bg = "violet", modifiers = ["bold"] }
-"ui.statusline.insert" = { fg = "chip_fg", bg = "lime", modifiers = ["bold"] }
-"ui.statusline.select" = { fg = "chip_fg", bg = "orange", modifiers = ["bold"] }
-"ui.popup" = { fg = "fg", bg = "bg_surface" }
-"ui.window" = { fg = "border_quiet" }
-"ui.menu" = { fg = "dim", bg = "bg_surface" }
-"ui.menu.selected" = { fg = "strong", bg = "bg_select" }
-
-"comment" = { fg = "faint", modifiers = ["italic"] }
-"keyword" = { fg = "violet" }
-"function" = { fg = "cyan" }
-"type" = { fg = "azure" }
-"string" = { fg = "lime" }
-"constant" = { fg = "orange" }
-"constant.numeric" = { fg = "orange" }
-"operator" = { fg = "pink" }
-"attribute" = { fg = "yellow" }
-"punctuation" = { fg = "meta" }
-"variable" = { fg = "fg" }
-"markup.heading" = { fg = "violet", modifiers = ["bold"] }
-"markup.raw" = { fg = "orange" }
-"markup.link.url" = { fg = "azure", underline = { style = "line" } }
-
-"diagnostic.error" = { underline = { color = "red", style = "curl" } }
-"diagnostic.warning" = { underline = { color = "yellow", style = "curl" } }
-"error" = "red"
-"warning" = "yellow"
-"info" = "azure"
-"hint" = "cyan"
-"diff.plus" = "lime"
-"diff.minus" = "red"
-"diff.delta" = "orange"
-
-[palette]
-bg = "${p.bg}"
-bg_panel = "${p.bgPanel}"
-bg_surface = "${p.bgSurface}"
-bg_hover = "${p.bgHover}"
-bg_select = "${p.bgSelect}"
-strong = "${p.strong}"
-fg = "${p.fg}"
-dim = "${p.dim}"
-meta = "${p.meta}"
-faint = "${p.faint}"
-chip_fg = "${p.chipFg}"
-border_quiet = "${p.borderQuiet}"
-violet = "${p.violet}"
-pink = "${p.pink}"
-red = "${p.red}"
-orange = "${p.orange}"
-yellow = "${p.yellow}"
-lime = "${p.lime}"
-cyan = "${p.cyan}"
-azure = "${p.azure}"`,
+        "light": {
+          "filename": "essence-light.lua",
+          "path": "ports/neovim/essence-light.lua"
+        }
+      },
+      "hints": {
+        "dark": "Save to ~/.config/nvim/colors/essence-dark.lua then run :colorscheme essence-dark",
+        "light": "Save to ~/.config/nvim/colors/essence-light.lua then run :colorscheme essence-light"
+      }
+    },
+    {
+      "id": "helix",
+      "label": "Helix",
+      "files": {
+        "dark": {
+          "filename": "essence-dark.toml",
+          "path": "ports/helix/essence-dark.toml"
         },
-        {
-          id: 'zed',
-          label: 'Zed',
-          filename: p => `${p.slug}.json`,
-          hint: p => `Place in ~/.config/zed/themes/${p.slug}.json and select "${p.name}" in Theme Selector`,
-          build: p => JSON.stringify({
-            $schema: 'https://zed.dev/schema/themes/v0.2.0.json',
-            name: 'Essence',
-            author: 'Javier Altez',
-            themes: [
-              {
-                name: p.name,
-                appearance: p.type,
-                style: {
-                  border: p.border,
-                  'border.variant': p.borderQuiet,
-                  'border.focused': p.borderFocus,
-                  background: p.bgPanel,
-                  'surface.background': p.bgSurface,
-                  'elevated_surface.background': p.bgSurface,
-                  'editor.background': p.bg,
-                  'editor.foreground': p.fg,
-                  'editor.gutter.background': p.bg,
-                  'editor.active_line.background': p.bgHover,
-                  'editor.line_number': p.faint,
-                  'editor.active_line_number': p.strong,
-                  text: p.fg,
-                  'text.muted': p.meta,
-                  'text.accent': p.violet,
-                  'status_bar.background': p.bgPanel,
-                  'title_bar.background': p.bgPanel,
-                  'tab_bar.background': p.bgPanel,
-                  'tab.active_background': p.bg,
-                  'tab.inactive_background': p.bgPanel,
-                  'terminal.background': p.bgPanel,
-                  'terminal.foreground': p.fg,
-                  'terminal.ansi.black': p.ansi[0],
-                  'terminal.ansi.red': p.ansi[1],
-                  'terminal.ansi.green': p.ansi[2],
-                  'terminal.ansi.yellow': p.ansi[3],
-                  'terminal.ansi.blue': p.ansi[4],
-                  'terminal.ansi.magenta': p.ansi[5],
-                  'terminal.ansi.cyan': p.ansi[6],
-                  'terminal.ansi.white': p.ansi[7],
-                  'terminal.ansi.bright_black': p.ansi[8],
-                  'terminal.ansi.bright_red': p.ansi[9],
-                  'terminal.ansi.bright_green': p.ansi[10],
-                  'terminal.ansi.bright_yellow': p.ansi[11],
-                  'terminal.ansi.bright_blue': p.ansi[12],
-                  'terminal.ansi.bright_magenta': p.ansi[13],
-                  'terminal.ansi.bright_cyan': p.ansi[14],
-                  'terminal.ansi.bright_white': p.ansi[15],
-                  error: p.red,
-                  warning: p.yellow,
-                  info: p.azure,
-                  created: p.lime,
-                  modified: p.orange,
-                  deleted: p.red,
-                  syntax: {
-                    comment: { color: p.faint, font_style: 'italic' },
-                    keyword: { color: p.violet },
-                    function: { color: p.cyan },
-                    type: { color: p.azure },
-                    string: { color: p.lime },
-                    number: { color: p.orange },
-                    constant: { color: p.orange },
-                    operator: { color: p.pink },
-                    attribute: { color: p.yellow },
-                    punctuation: { color: p.meta },
-                    variable: { color: p.fg },
-                  },
-                },
-              },
-            ],
-          }, null, 2),
+        "light": {
+          "filename": "essence-light.toml",
+          "path": "ports/helix/essence-light.toml"
+        }
+      },
+      "hints": {
+        "dark": "Save to ~/.config/helix/themes/essence-dark.toml and set theme = \"essence-dark\" in config.toml",
+        "light": "Save to ~/.config/helix/themes/essence-light.toml and set theme = \"essence-light\" in config.toml"
+      }
+    },
+    {
+      "id": "zed",
+      "label": "Zed",
+      "files": {
+        "dark": {
+          "filename": "essence-dark.json",
+          "path": "ports/zed/essence-dark.json"
         },
-      ],
-
-      terminals: [
-        {
-          id: 'ghostty',
-          label: 'Ghostty',
-          filename: p => p.slug,
-          hint: p => `Save to ~/.config/ghostty/themes/${p.slug} and set theme = ${p.slug}`,
-          build: p => `# ${p.name} for Ghostty
-background = ${p.bg}
-foreground = ${p.fg}
-cursor-color = ${p.violet}
-cursor-text = ${p.chipFg}
-selection-background = ${p.bgSelect}
-selection-foreground = ${p.strong}
-
-${p.ansi.map((hex, i) => `palette = ${i}=${hex}`).join('\n')}`,
+        "light": {
+          "filename": "essence-light.json",
+          "path": "ports/zed/essence-light.json"
+        }
+      },
+      "hints": {
+        "dark": "Place in ~/.config/zed/themes/essence-dark.json and select \"Essence Dark\" in Theme Selector",
+        "light": "Place in ~/.config/zed/themes/essence-light.json and select \"Essence Light\" in Theme Selector"
+      }
+    }
+  ],
+  "web": [
+    {
+      "id": "css",
+      "label": "CSS Variables",
+      "files": {
+        "dark": {
+          "filename": "essence-dark.css",
+          "path": "ports/css/essence-dark.css"
         },
-        {
-          id: 'kitty',
-          label: 'Kitty',
-          filename: p => `${p.slug}.conf`,
-          hint: p => `Save to ~/.config/kitty/themes/${p.slug}.conf and add: include themes/${p.slug}.conf`,
-          build: p => `# ${p.name} for Kitty
-foreground            ${p.fg}
-background            ${p.bg}
-selection_foreground  ${p.strong}
-selection_background  ${p.bgSelect}
-cursor                ${p.violet}
-cursor_text_color     ${p.chipFg}
-url_color             ${p.azure}
-
-active_border_color   ${p.borderFocus}
-inactive_border_color ${p.borderQuiet}
-active_tab_foreground ${p.strong}
-active_tab_background ${p.bgSurface}
-inactive_tab_foreground ${p.meta}
-inactive_tab_background ${p.bgPanel}
-
-${p.ansi.map((hex, i) => `color${String(i).padEnd(2, ' ')} ${hex}`).join('\n')}`,
+        "light": {
+          "filename": "essence-light.css",
+          "path": "ports/css/essence-light.css"
+        }
+      },
+      "hints": {
+        "dark": "Include in your stylesheet",
+        "light": "Include in your stylesheet"
+      }
+    },
+    {
+      "id": "tailwind",
+      "label": "Tailwind v4",
+      "files": {
+        "dark": {
+          "filename": "essence-dark.css",
+          "path": "ports/tailwind/essence-dark.css"
         },
-        {
-          id: 'alacritty',
-          label: 'Alacritty',
-          filename: p => `${p.slug}.toml`,
-          hint: p => `Import in ~/.config/alacritty/alacritty.toml via general.import = ["${p.slug}.toml"]`,
-          build: p => `# ${p.name} for Alacritty
-[colors.primary]
-background = "${p.bg}"
-foreground = "${p.fg}"
-
-[colors.cursor]
-text = "${p.chipFg}"
-cursor = "${p.violet}"
-
-[colors.selection]
-text = "${p.strong}"
-background = "${p.bgSelect}"
-
-[colors.normal]
-black   = "${p.ansi[0]}"
-red     = "${p.ansi[1]}"
-green   = "${p.ansi[2]}"
-yellow  = "${p.ansi[3]}"
-blue    = "${p.ansi[4]}"
-magenta = "${p.ansi[5]}"
-cyan    = "${p.ansi[6]}"
-white   = "${p.ansi[7]}"
-
-[colors.bright]
-black   = "${p.ansi[8]}"
-red     = "${p.ansi[9]}"
-green   = "${p.ansi[10]}"
-yellow  = "${p.ansi[11]}"
-blue    = "${p.ansi[12]}"
-magenta = "${p.ansi[13]}"
-cyan    = "${p.ansi[14]}"
-white   = "${p.ansi[15]}"`,
+        "light": {
+          "filename": "essence-light.css",
+          "path": "ports/tailwind/essence-light.css"
+        }
+      },
+      "hints": {
+        "dark": "Import in your Tailwind CSS v4 entrypoint",
+        "light": "Import in your Tailwind CSS v4 entrypoint"
+      }
+    },
+    {
+      "id": "json",
+      "label": "Raw JSON",
+      "files": {
+        "dark": {
+          "filename": "essence-dark.json",
+          "path": "ports/json/essence-dark.json"
         },
-        {
-          id: 'wezterm',
-          label: 'WezTerm',
-          filename: p => `${p.slug}.toml`,
-          hint: p => `Save to ~/.config/wezterm/colors/${p.slug}.toml and set config.color_scheme = "${p.name}"`,
-          build: p => `# ${p.name} for WezTerm
-[metadata]
-name = "${p.name}"
-
-[colors]
-foreground = "${p.fg}"
-background = "${p.bg}"
-cursor_bg = "${p.violet}"
-cursor_fg = "${p.chipFg}"
-cursor_border = "${p.violet}"
-selection_bg = "${p.bgSelect}"
-selection_fg = "${p.strong}"
-scrollbar_thumb = "${p.border}"
-split = "${p.borderQuiet}"
-
-ansi = [
-  ${p.ansi.slice(0, 8).map(h => `"${h}"`).join(', ')},
-]
-brights = [
-  ${p.ansi.slice(8, 16).map(h => `"${h}"`).join(', ')},
-]`,
-        },
-        {
-          id: 'wt',
-          label: 'Windows Terminal',
-          filename: p => `${p.slug}.json`,
-          hint: p => `Paste into the "schemes" array in Windows Terminal settings.json`,
-          build: p => JSON.stringify({
-            name: p.name,
-            background: p.bg,
-            foreground: p.fg,
-            cursorColor: p.violet,
-            selectionBackground: p.bgSelect,
-            black: p.ansi[0], red: p.ansi[1], green: p.ansi[2], yellow: p.ansi[3],
-            blue: p.ansi[4], purple: p.ansi[5], cyan: p.ansi[6], white: p.ansi[7],
-            brightBlack: p.ansi[8], brightRed: p.ansi[9], brightGreen: p.ansi[10], brightYellow: p.ansi[11],
-            brightBlue: p.ansi[12], brightPurple: p.ansi[13], brightCyan: p.ansi[14], brightWhite: p.ansi[15],
-          }, null, 2),
-        },
-        {
-          id: 'iterm2',
-          label: 'iTerm2',
-          filename: p => `${p.name.replace(' ', '-')}.itermcolors`,
-          hint: p => `Download and import in iTerm2 under Settings, Profiles, Colors`,
-          build: p => `<?xml version="1.0" encoding="UTF-8"?>
-<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
-<plist version="1.0">
-<dict>
-${p.ansi.map((hex, i) => itermEntry(`Ansi ${i} Color`, hex)).join('\n')}
-${itermEntry('Background Color', p.bg)}
-${itermEntry('Foreground Color', p.fg)}
-${itermEntry('Bold Color', p.strong)}
-${itermEntry('Cursor Color', p.violet)}
-${itermEntry('Cursor Text Color', p.chipFg)}
-${itermEntry('Selection Color', p.bgSelect)}
-${itermEntry('Selected Text Color', p.strong)}
-</dict>
-</plist>`,
-        },
-      ],
-
-      web: [
-        {
-          id: 'css',
-          label: 'CSS Variables',
-          filename: p => `${p.slug}.css`,
-          hint: p => `Drop directly into your stylesheet`,
-          build: p => `/* ${p.name}: CSS Custom Properties */
-:root {
-  /* Backgrounds */
-  --es-bg:           ${p.bg};
-  --es-bg-panel:     ${p.bgPanel};
-  --es-bg-surface:   ${p.bgSurface};
-  --es-bg-code:      ${p.bgCode};
-  --es-bg-hover:     ${p.bgHover};
-  --es-bg-select:    ${p.bgSelect};
-
-  /* Text */
-  --es-strong:       ${p.strong};
-  --es-fg:           ${p.fg};
-  --es-dim:          ${p.dim};
-  --es-meta:         ${p.meta};
-  --es-faint:        ${p.faint};
-  --es-chip-fg:      ${p.chipFg};
-
-  /* Lines */
-  --es-border:       ${p.border};
-  --es-border-quiet: ${p.borderQuiet};
-  --es-border-focus: ${p.borderFocus};
-  --es-rule:         ${p.rule};
-
-  /* Accents */
-  --es-violet:       ${p.violet};
-  --es-pink:         ${p.pink};
-  --es-red:          ${p.red};
-  --es-orange:       ${p.orange};
-  --es-yellow:       ${p.yellow};
-  --es-lime:         ${p.lime};
-  --es-cyan:         ${p.cyan};
-  --es-azure:        ${p.azure};
-}`,
-        },
-        {
-          id: 'tailwind',
-          label: 'Tailwind v4',
-          filename: p => `${p.slug}.css`,
-          hint: p => `Import in your Tailwind CSS v4 entrypoint`,
-          build: p => `/* ${p.name}: Tailwind CSS v4 @theme */
-@theme {
-  --color-es-bg:         ${p.bg};
-  --color-es-panel:      ${p.bgPanel};
-  --color-es-surface:    ${p.bgSurface};
-  --color-es-border:     ${p.border};
-  --color-es-strong:     ${p.strong};
-  --color-es-fg:         ${p.fg};
-  --color-es-meta:       ${p.meta};
-  --color-es-faint:      ${p.faint};
-
-  --color-es-violet:     ${p.violet};
-  --color-es-pink:       ${p.pink};
-  --color-es-red:        ${p.red};
-  --color-es-orange:     ${p.orange};
-  --color-es-yellow:     ${p.yellow};
-  --color-es-lime:       ${p.lime};
-  --color-es-cyan:       ${p.cyan};
-  --color-es-azure:      ${p.azure};
-}`,
-        },
-        {
-          id: 'ka',
-          label: 'ka CLI',
-          filename: p => `${p.slug}.toml`,
-          hint: p => `Save to ~/.config/ka/themes/${p.slug}.toml and run /theme ${p.slug}`,
-          build: p => `# ${p.name} theme for ka
-[color]
-bg             = "${p.bg}"
-bg_panel       = "${p.bgPanel}"
-bg_surface     = "${p.bgSurface}"
-bg_code        = "${p.bgCode}"
-bg_user        = "${p.bgUser}"
-bg_tool        = "${p.bgTool}"
-bg_err_tint    = "${p.bgErrTint}"
-bg_select      = "${p.bgSelect}"
-bg_hover       = "${p.bgHover}"
-shadow         = "${p.shadow}"
-
-fg             = "${p.fg}"
-strong         = "${p.strong}"
-ink_dim        = "${p.dim}"
-meta           = "${p.meta}"
-faint          = "${p.faint}"
-chip_fg        = "${p.chipFg}"
-
-border         = "${p.border}"
-border_focus   = "${p.borderFocus}"
-border_quiet   = "${p.borderQuiet}"
-rule           = "${p.rule}"
-
-accent         = "${p.violet}"
-user           = "${p.orange}"
-tool           = "${p.cyan}"
-think          = "${p.pink}"
-ok             = "${p.lime}"
-warn           = "${p.yellow}"
-err            = "${p.red}"
-link           = "${p.azure}"
-sel_bg         = "${p.bgSelect}"
-sel_fg         = "${p.strong}"
-
-heading        = "${p.violet}"
-code_inline    = "${p.orange}"
-code_block     = "${p.fg}"
-syntax_comment = "${p.faint}"
-syntax_keyword = "${p.violet}"
-syntax_string  = "${p.lime}"
-syntax_number  = "${p.orange}"`,
-        },
-        {
-          id: 'json',
-          label: 'Raw JSON',
-          filename: p => `${p.slug}.json`,
-          hint: p => `Complete machine-readable token dump for custom scripts`,
-          build: p => JSON.stringify(p, null, 2),
-        },
-      ],
-    };
+        "light": {
+          "filename": "essence-light.json",
+          "path": "ports/json/essence-light.json"
+        }
+      },
+      "hints": {
+        "dark": "Machine-readable token file for custom scripts",
+        "light": "Machine-readable token file for custom scripts"
+      }
+    }
+  ]
+};
 
     /* =========================================================================
        UI STATE & RENDERING
        ========================================================================= */
     let activeTheme = 'dark';
-    let activeCat = 'editors';
-    let activeAppId = 'vscode';
+    let activeCat = 'terminals';
+    let activeAppId = 'ghostty';
 
     const toastEl = document.getElementById('toast');
     let toastTimer;
@@ -2193,38 +2048,52 @@ syntax_number  = "${p.orange}"`,
       }).join('');
     }
 
-    const PORT_DIRS = {
-      vscode: 'vscode', neovim: 'neovim', helix: 'helix', zed: 'zed',
-      ghostty: 'ghostty', kitty: 'kitty', alacritty: 'alacritty', wezterm: 'wezterm',
-      wt: 'windows-terminal', iterm2: 'iterm2', css: 'css', tailwind: 'tailwind',
-      ka: 'ka', json: 'json',
-    };
     const fileCache = new Map();
+    const ALL_PORTS = Object.entries(PORTS_MANIFEST).flatMap(([cat, items]) =>
+      items.map(item => ({ ...item, cat }))
+    );
+    let searchQuery = '';
 
     async function renderGenerator() {
       const p = THEMES[activeTheme];
-      const list = GENERATORS[activeCat];
+      const q = searchQuery.trim().toLowerCase();
+      const list = q
+        ? ALL_PORTS.filter(item =>
+            item.label.toLowerCase().includes(q) ||
+            item.id.toLowerCase().includes(q) ||
+            item.files[activeTheme].filename.toLowerCase().includes(q)
+          )
+        : (PORTS_MANIFEST[activeCat] || []);
+
+      document.getElementById('gen-polarity-badge').textContent = `Polarity: ${p.name}`;
+      const showKaNote = (!q && activeCat === 'agents') || q === 'ka';
+      document.getElementById('gen-agents-note').classList.toggle('show', showKaNote);
+
+      if (list.length === 0) {
+        document.getElementById('app-pills').innerHTML = showKaNote
+          ? ''
+          : '<span class="gen-empty">No matching app. Clear search to see all 22 configs.</span>';
+        return;
+      }
+
       if (!list.some(item => item.id === activeAppId)) {
         activeAppId = list[0].id;
       }
       const app = list.find(item => item.id === activeAppId);
-
-      document.getElementById('gen-polarity-badge').textContent = `Polarity: ${p.name}`;
+      if (!app) return;
 
       document.getElementById('app-pills').innerHTML = list.map(item =>
         `<button class="app-btn" type="button" data-app="${item.id}" aria-pressed="${item.id === activeAppId}">${item.label}</button>`
       ).join('');
 
-      const filename = app.filename(p);
-      const relPath = `./ports/${PORT_DIRS[app.id]}/${filename}`;
+      const fileInfo = app.files[activeTheme];
+      const relPath = `./${fileInfo.path}`;
       const rawLink = document.getElementById('gen-raw-link');
       if (rawLink) rawLink.href = relPath;
 
-      document.getElementById('gen-filename').textContent = `${PORT_DIRS[app.id]}/${filename}`;
-      document.getElementById('gen-hint').textContent = app.hint(p);
+      document.getElementById('gen-filename').textContent = fileInfo.path.replace(/^ports\//, '');
+      document.getElementById('gen-hint').textContent = app.hints[activeTheme];
 
-      // Load the real file from the repository when served over HTTP(S),
-      // falling back to the in-page generator for offline file:// viewing.
       if (fileCache.has(relPath)) {
         document.getElementById('gen-code').textContent = fileCache.get(relPath);
         return;
@@ -2242,7 +2111,7 @@ syntax_number  = "${p.orange}"`,
           }
         } catch (_) {}
       }
-      document.getElementById('gen-code').textContent = app.build(p);
+      document.getElementById('gen-code').textContent = `# Open via HTTP(S) or view the raw file at:\n# https://raw.githubusercontent.com/jaltez/essence/main/${fileInfo.path}`;
     }
 
     // Static Neutral Strip
@@ -2276,10 +2145,28 @@ syntax_number  = "${p.orange}"`,
     document.querySelectorAll('.cat-btn').forEach(btn => {
       btn.addEventListener('click', () => {
         activeCat = btn.dataset.cat;
+        searchQuery = '';
+        const searchInput = document.getElementById('gen-search');
+        if (searchInput) searchInput.value = '';
         document.querySelectorAll('.cat-btn').forEach(b => b.setAttribute('aria-selected', String(b === btn)));
         renderGenerator();
       });
     });
+
+    const genSearchEl = document.getElementById('gen-search');
+    if (genSearchEl) {
+      genSearchEl.addEventListener('input', (e) => {
+        searchQuery = e.target.value;
+        renderGenerator();
+      });
+      genSearchEl.addEventListener('keydown', (e) => {
+        if (e.key === 'Escape') {
+          searchQuery = '';
+          e.target.value = '';
+          renderGenerator();
+        }
+      });
+    }
 
     document.getElementById('app-pills').addEventListener('click', (e) => {
       const btn = e.target.closest('[data-app]');

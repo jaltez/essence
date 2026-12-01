@@ -1,0 +1,19 @@
+{
+  "name": "Essence Light",
+  "base": "light",
+  "overrides": {
+    "claude": "#6A43B0",
+    "claudeShimmer": "#9F337F",
+    "promptBorder": "#6A43B0",
+    "promptBorderShimmer": "#6A43B0",
+    "text": "#201E1C",
+    "subtle": "#5D5954",
+    "success": "#417820",
+    "error": "#B12532",
+    "warning": "#91680A",
+    "suggestion": "#087485",
+    "permission": "#AE4F0C",
+    "diffAdded": "#417820",
+    "diffRemoved": "#B12532"
+  }
+}

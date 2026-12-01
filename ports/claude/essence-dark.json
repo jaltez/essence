@@ -1,0 +1,19 @@
+{
+  "name": "Essence Dark",
+  "base": "dark",
+  "overrides": {
+    "claude": "#C0A3FF",
+    "claudeShimmer": "#EF93D9",
+    "promptBorder": "#8A6FD0",
+    "promptBorderShimmer": "#C0A3FF",
+    "text": "#E3E0DC",
+    "subtle": "#A7A29C",
+    "success": "#9DD677",
+    "error": "#FE8589",
+    "warning": "#ECC865",
+    "suggestion": "#60D3E9",
+    "permission": "#FCA169",
+    "diffAdded": "#9DD677",
+    "diffRemoved": "#FE8589"
+  }
+}

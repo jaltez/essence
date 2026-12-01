@@ -23,8 +23,625 @@ function itermEntry(key, hex) {
   </dict>`;
 }
 
+function tmRule(name, scope, fg, fontStyle = '') {
+  const styleLine = fontStyle ? `\n        <key>fontStyle</key><string>${fontStyle}</string>` : '';
+  return `    <dict>
+      <key>name</key><string>${name}</string>
+      <key>scope</key><string>${scope}</string>
+      <key>settings</key>
+      <dict>
+        <key>foreground</key><string>${fg}</string>${styleLine}
+      </dict>
+    </dict>`;
+}
+
+function buildTmTheme(p) {
+  return `<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<dict>
+  <key>name</key><string>${p.name}</string>
+  <key>author</key><string>${palette.author}</string>
+  <key>settings</key>
+  <array>
+    <dict>
+      <key>settings</key>
+      <dict>
+        <key>background</key><string>${p.bg}</string>
+        <key>foreground</key><string>${p.fg}</string>
+        <key>caret</key><string>${p.violet}</string>
+        <key>lineHighlight</key><string>${p.bgHover}</string>
+        <key>selection</key><string>${p.bgSelect}</string>
+      </dict>
+    </dict>
+${tmRule('Comment', 'comment, punctuation.definition.comment', p.faint, 'italic')}
+${tmRule('Keyword', 'keyword, storage.type, storage.modifier', p.violet)}
+${tmRule('Function', 'entity.name.function, support.function', p.cyan)}
+${tmRule('Type', 'entity.name.type, entity.name.class, support.type', p.azure)}
+${tmRule('String', 'string, markup.inline.raw', p.lime)}
+${tmRule('Number and Constant', 'constant.numeric, constant.language, constant.character', p.orange)}
+${tmRule('Operator', 'keyword.operator, punctuation.accessor', p.pink)}
+${tmRule('Attribute', 'entity.other.attribute-name, meta.decorator', p.yellow)}
+${tmRule('Invalid', 'invalid, invalid.illegal', p.red)}
+${tmRule('Markup Heading', 'markup.heading', p.violet, 'bold')}
+${tmRule('Diff Inserted', 'markup.inserted', p.lime)}
+${tmRule('Diff Deleted', 'markup.deleted', p.red)}
+${tmRule('Diff Changed', 'markup.changed', p.orange)}
+  </array>
+</dict>
+</plist>
+`;
+}
+
 const PORTS = [
-  // Editors and IDEs
+  // ── TERMINALS ──
+  {
+    id: 'ghostty',
+    cat: 'terminals',
+    label: 'Ghostty',
+    dir: 'ghostty',
+    filename: p => p.slug,
+    hint: p => `Save to ~/.config/ghostty/themes/${p.slug} and set theme = ${p.slug}`,
+    build: p => `# ${p.name} for Ghostty
+background = ${p.bg}
+foreground = ${p.fg}
+cursor-color = ${p.violet}
+cursor-text = ${p.chipFg}
+selection-background = ${p.bgSelect}
+selection-foreground = ${p.strong}
+
+${p.ansi.map((hex, i) => `palette = ${i}=${hex}`).join('\n')}
+`,
+  },
+  {
+    id: 'kitty',
+    cat: 'terminals',
+    label: 'Kitty',
+    dir: 'kitty',
+    filename: p => `${p.slug}.conf`,
+    hint: p => `Save to ~/.config/kitty/themes/${p.slug}.conf and add include themes/${p.slug}.conf`,
+    build: p => `# ${p.name} for Kitty
+foreground            ${p.fg}
+background            ${p.bg}
+selection_foreground  ${p.strong}
+selection_background  ${p.bgSelect}
+cursor                ${p.violet}
+cursor_text_color     ${p.chipFg}
+url_color             ${p.azure}
+
+active_border_color   ${p.borderFocus}
+inactive_border_color ${p.borderQuiet}
+active_tab_foreground ${p.strong}
+active_tab_background ${p.bgSurface}
+inactive_tab_foreground ${p.meta}
+inactive_tab_background ${p.bgPanel}
+
+${p.ansi.map((hex, i) => `color${String(i).padEnd(2, ' ')} ${hex}`).join('\n')}
+`,
+  },
+  {
+    id: 'alacritty',
+    cat: 'terminals',
+    label: 'Alacritty',
+    dir: 'alacritty',
+    filename: p => `${p.slug}.toml`,
+    hint: p => `Import in ~/.config/alacritty/alacritty.toml via general.import = ["${p.slug}.toml"]`,
+    build: p => `# ${p.name} for Alacritty
+[colors.primary]
+background = "${p.bg}"
+foreground = "${p.fg}"
+
+[colors.cursor]
+text = "${p.chipFg}"
+cursor = "${p.violet}"
+
+[colors.selection]
+text = "${p.strong}"
+background = "${p.bgSelect}"
+
+[colors.normal]
+black   = "${p.ansi[0]}"
+red     = "${p.ansi[1]}"
+green   = "${p.ansi[2]}"
+yellow  = "${p.ansi[3]}"
+blue    = "${p.ansi[4]}"
+magenta = "${p.ansi[5]}"
+cyan    = "${p.ansi[6]}"
+white   = "${p.ansi[7]}"
+
+[colors.bright]
+black   = "${p.ansi[8]}"
+red     = "${p.ansi[9]}"
+green   = "${p.ansi[10]}"
+yellow  = "${p.ansi[11]}"
+blue    = "${p.ansi[12]}"
+magenta = "${p.ansi[13]}"
+cyan    = "${p.ansi[14]}"
+white   = "${p.ansi[15]}"
+`,
+  },
+  {
+    id: 'wezterm',
+    cat: 'terminals',
+    label: 'WezTerm',
+    dir: 'wezterm',
+    filename: p => `${p.slug}.toml`,
+    hint: p => `Save to ~/.config/wezterm/colors/${p.slug}.toml and set config.color_scheme = "${p.name}"`,
+    build: p => `# ${p.name} for WezTerm
+[metadata]
+name = "${p.name}"
+
+[colors]
+foreground = "${p.fg}"
+background = "${p.bg}"
+cursor_bg = "${p.violet}"
+cursor_fg = "${p.chipFg}"
+cursor_border = "${p.violet}"
+selection_bg = "${p.bgSelect}"
+selection_fg = "${p.strong}"
+scrollbar_thumb = "${p.border}"
+split = "${p.borderQuiet}"
+
+ansi = [
+  ${p.ansi.slice(0, 8).map(h => `"${h}"`).join(', ')},
+]
+brights = [
+  ${p.ansi.slice(8, 16).map(h => `"${h}"`).join(', ')},
+]
+`,
+  },
+  {
+    id: 'wt',
+    cat: 'terminals',
+    label: 'Windows Terminal',
+    dir: 'windows-terminal',
+    filename: p => `${p.slug}.json`,
+    hint: () => 'Paste into the "schemes" array in Windows Terminal settings.json',
+    build: p => JSON.stringify({
+      name: p.name,
+      background: p.bg,
+      foreground: p.fg,
+      cursorColor: p.violet,
+      selectionBackground: p.bgSelect,
+      black: p.ansi[0], red: p.ansi[1], green: p.ansi[2], yellow: p.ansi[3],
+      blue: p.ansi[4], purple: p.ansi[5], cyan: p.ansi[6], white: p.ansi[7],
+      brightBlack: p.ansi[8], brightRed: p.ansi[9], brightGreen: p.ansi[10], brightYellow: p.ansi[11],
+      brightBlue: p.ansi[12], brightPurple: p.ansi[13], brightCyan: p.ansi[14], brightWhite: p.ansi[15],
+    }, null, 2) + '\n',
+  },
+  {
+    id: 'iterm2',
+    cat: 'terminals',
+    label: 'iTerm2',
+    dir: 'iterm2',
+    filename: p => `${p.name.replace(' ', '-')}.itermcolors`,
+    hint: () => 'Download and import in iTerm2 under Settings, Profiles, Colors',
+    build: p => `<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<dict>
+${p.ansi.map((hex, i) => itermEntry(`Ansi ${i} Color`, hex)).join('\n')}
+${itermEntry('Background Color', p.bg)}
+${itermEntry('Foreground Color', p.fg)}
+${itermEntry('Bold Color', p.strong)}
+${itermEntry('Cursor Color', p.violet)}
+${itermEntry('Cursor Text Color', p.chipFg)}
+${itermEntry('Selection Color', p.bgSelect)}
+${itermEntry('Selected Text Color', p.strong)}
+</dict>
+</plist>
+`,
+  },
+
+  // ── AI & AGENTS ──
+  {
+    id: 'codex',
+    cat: 'agents',
+    label: 'Codex CLI',
+    dir: 'codex',
+    filename: p => `${p.slug}.tmTheme`,
+    hint: p => `Save to ~/.codex/themes/${p.slug}.tmTheme and run /theme or set theme = "${p.slug}" under [tui] in ~/.codex/config.toml`,
+    build: buildTmTheme,
+  },
+  {
+    id: 'claude',
+    cat: 'agents',
+    label: 'Claude Code',
+    dir: 'claude',
+    filename: p => `${p.slug}.json`,
+    hint: p => `Save to ~/.claude/themes/${p.slug}.json and select "${p.name}" via /theme`,
+    build: p => JSON.stringify({
+      name: p.name,
+      base: p.type,
+      overrides: {
+        claude: p.violet,
+        claudeShimmer: p.pink,
+        promptBorder: p.borderFocus,
+        promptBorderShimmer: p.violet,
+        text: p.fg,
+        subtle: p.meta,
+        success: p.lime,
+        error: p.red,
+        warning: p.yellow,
+        suggestion: p.cyan,
+        permission: p.orange,
+        diffAdded: p.lime,
+        diffRemoved: p.red,
+      },
+    }, null, 2) + '\n',
+  },
+  {
+    id: 'pi',
+    cat: 'agents',
+    label: 'Pi',
+    dir: 'pi',
+    filename: p => `${p.slug}.json`,
+    hint: p => `Save to ~/.pi/agent/themes/${p.slug}.json and run pi --use-theme ${p.slug}`,
+    build: p => JSON.stringify({
+      $schema: 'https://pi.dev/schemas/theme.schema.json',
+      name: p.slug,
+      appearance: p.type,
+      vars: {
+        bg: p.bg,
+        bgPanel: p.bgPanel,
+        bgSurface: p.bgSurface,
+        bgSelect: p.bgSelect,
+        bgUser: p.bgUser,
+        bgOk: p.bgOkTint,
+        bgErr: p.bgErrTint,
+        bgWarn: p.bgWarnTint,
+        fg: p.fg,
+        dim: p.dim,
+        meta: p.meta,
+        faint: p.faint,
+        border: p.border,
+        borderQuiet: p.borderQuiet,
+        borderFocus: p.borderFocus,
+        violet: p.violet,
+        pink: p.pink,
+        red: p.red,
+        orange: p.orange,
+        yellow: p.yellow,
+        lime: p.lime,
+        cyan: p.cyan,
+        azure: p.azure,
+      },
+      colors: {
+        accent: 'violet',
+        border: 'border',
+        borderAccent: 'borderFocus',
+        borderMuted: 'borderQuiet',
+        success: 'lime',
+        error: 'red',
+        warning: 'yellow',
+        muted: 'meta',
+        dim: 'faint',
+        text: 'fg',
+        thinkingText: 'pink',
+        selectedBg: 'bgSelect',
+        scrollbarTrack: 'borderQuiet',
+        scrollbarThumb: 'border',
+        searchMatchBg: 'bgWarn',
+        searchMatchText: 'fg',
+        userMessageBg: 'bgUser',
+        userMessageText: 'fg',
+        customMessageBg: 'bgSelect',
+        customMessageText: 'dim',
+        customMessageLabel: 'violet',
+        toolPendingBg: 'bgSurface',
+        toolSuccessBg: 'bgOk',
+        toolErrorBg: 'bgErr',
+        toolTitle: 'fg',
+        toolOutput: 'dim',
+        mdHeading: 'violet',
+        mdLink: 'azure',
+        mdLinkUrl: 'meta',
+        mdCode: 'orange',
+        mdCodeBlock: 'fg',
+        mdCodeBlockBorder: 'border',
+        mdQuote: 'meta',
+        mdQuoteBorder: 'pink',
+        mdHr: 'border',
+        mdListBullet: 'violet',
+        toolDiffAdded: 'lime',
+        toolDiffRemoved: 'red',
+        toolDiffContext: 'meta',
+        syntaxComment: 'faint',
+        syntaxKeyword: 'violet',
+        syntaxFunction: 'cyan',
+        syntaxVariable: 'fg',
+        syntaxString: 'lime',
+        syntaxNumber: 'orange',
+        syntaxType: 'azure',
+        syntaxOperator: 'pink',
+        syntaxPunctuation: 'meta',
+        thinkingOff: 'faint',
+        thinkingMinimal: 'meta',
+        thinkingLow: 'azure',
+        thinkingMedium: 'violet',
+        thinkingHigh: 'pink',
+        thinkingXhigh: 'orange',
+        thinkingMax: 'red',
+        bashMode: 'cyan',
+      },
+      export: {
+        pageBg: p.bg,
+        cardBg: p.bgSurface,
+        infoBg: p.bgInfoTint,
+      },
+    }, null, 2) + '\n',
+  },
+  {
+    id: 'omp',
+    cat: 'agents',
+    label: 'Oh My Pi (omp)',
+    dir: 'omp',
+    filename: p => `${p.slug}.json`,
+    hint: p => `Save to ~/.omp/agent/themes/${p.slug}.json and select "${p.slug}" in /settings`,
+    build: p => JSON.stringify({
+      name: p.slug,
+      vars: {
+        bgPanel: p.bgPanel,
+        bgSurface: p.bgSurface,
+        bgSelect: p.bgSelect,
+        bgUser: p.bgUser,
+        bgOk: p.bgOkTint,
+        bgErr: p.bgErrTint,
+        fg: p.fg,
+        dim: p.dim,
+        meta: p.meta,
+        faint: p.faint,
+        border: p.border,
+        borderQuiet: p.borderQuiet,
+        borderFocus: p.borderFocus,
+        violet: p.violet,
+        pink: p.pink,
+        red: p.red,
+        orange: p.orange,
+        yellow: p.yellow,
+        lime: p.lime,
+        cyan: p.cyan,
+        azure: p.azure,
+      },
+      colors: {
+        accent: 'violet',
+        border: 'border',
+        borderAccent: 'borderFocus',
+        borderMuted: 'borderQuiet',
+        success: 'lime',
+        error: 'red',
+        warning: 'yellow',
+        muted: 'meta',
+        dim: 'faint',
+        text: 'fg',
+        thinkingText: 'pink',
+        selectedBg: 'bgSelect',
+        userMessageBg: 'bgUser',
+        userMessageText: 'fg',
+        customMessageBg: 'bgSelect',
+        customMessageText: 'dim',
+        customMessageLabel: 'violet',
+        toolPendingBg: 'bgSurface',
+        toolSuccessBg: 'bgOk',
+        toolErrorBg: 'bgErr',
+        toolTitle: 'fg',
+        toolOutput: 'dim',
+        mdHeading: 'violet',
+        mdLink: 'azure',
+        mdLinkUrl: 'meta',
+        mdCode: 'orange',
+        mdCodeBlock: 'fg',
+        mdCodeBlockBorder: 'border',
+        mdQuote: 'meta',
+        mdQuoteBorder: 'pink',
+        mdHr: 'border',
+        mdListBullet: 'violet',
+        toolDiffAdded: 'lime',
+        toolDiffRemoved: 'red',
+        toolDiffContext: 'meta',
+        syntaxComment: 'faint',
+        syntaxKeyword: 'violet',
+        syntaxFunction: 'cyan',
+        syntaxVariable: 'fg',
+        syntaxString: 'lime',
+        syntaxNumber: 'orange',
+        syntaxType: 'azure',
+        syntaxOperator: 'pink',
+        syntaxPunctuation: 'meta',
+        thinkingOff: 'faint',
+        thinkingMinimal: 'meta',
+        thinkingLow: 'azure',
+        thinkingMedium: 'violet',
+        thinkingHigh: 'pink',
+        thinkingXhigh: 'orange',
+        thinkingMax: 'red',
+        bashMode: 'cyan',
+        pythonMode: 'yellow',
+        statusLineBg: 'bgPanel',
+        statusLineSep: 'border',
+        statusLineModel: 'violet',
+        statusLinePath: 'azure',
+        statusLineGitClean: 'lime',
+        statusLineGitDirty: 'orange',
+        statusLineContext: 'cyan',
+        statusLineSpend: 'yellow',
+        statusLineStaged: 'lime',
+        statusLineDirty: 'orange',
+        statusLineUntracked: 'pink',
+        statusLineOutput: 'meta',
+        statusLineCost: 'yellow',
+        statusLineSubagents: 'pink',
+      },
+    }, null, 2) + '\n',
+  },
+  {
+    id: 'opencode',
+    cat: 'agents',
+    label: 'OpenCode',
+    dir: 'opencode',
+    filename: p => `${p.slug}.json`,
+    hint: p => `Save to ~/.config/opencode/themes/${p.slug}.json and select "${p.slug}" via /theme`,
+    build: p => JSON.stringify({
+      $schema: 'https://opencode.ai/theme.json',
+      defs: {
+        bg: p.bg,
+        bgPanel: p.bgPanel,
+        bgSurface: p.bgSurface,
+        bgSelect: p.bgSelect,
+        bgOk: p.bgOkTint,
+        bgErr: p.bgErrTint,
+        fg: p.fg,
+        strong: p.strong,
+        meta: p.meta,
+        faint: p.faint,
+        border: p.border,
+        borderQuiet: p.borderQuiet,
+        borderFocus: p.borderFocus,
+        violet: p.violet,
+        pink: p.pink,
+        red: p.red,
+        orange: p.orange,
+        yellow: p.yellow,
+        lime: p.lime,
+        cyan: p.cyan,
+        azure: p.azure,
+      },
+      theme: {
+        primary: 'violet',
+        secondary: 'cyan',
+        accent: 'orange',
+        error: 'red',
+        warning: 'yellow',
+        success: 'lime',
+        info: 'azure',
+        text: 'fg',
+        textMuted: 'meta',
+        background: 'bg',
+        backgroundPanel: 'bgPanel',
+        backgroundElement: 'bgSurface',
+        border: 'border',
+        borderActive: 'borderFocus',
+        borderSubtle: 'borderQuiet',
+        diffAdded: 'lime',
+        diffRemoved: 'red',
+        diffContext: 'meta',
+        diffHunkHeader: 'violet',
+        diffHighlightAdded: 'lime',
+        diffHighlightRemoved: 'red',
+        diffAddedBg: 'bgOk',
+        diffRemovedBg: 'bgErr',
+        diffContextBg: 'bgPanel',
+        diffLineNumber: 'faint',
+        diffAddedLineNumberBg: 'bgOk',
+        diffRemovedLineNumberBg: 'bgErr',
+        markdownText: 'fg',
+        markdownHeading: 'violet',
+        markdownLink: 'azure',
+        markdownLinkText: 'cyan',
+        markdownCode: 'orange',
+        markdownBlockQuote: 'meta',
+        markdownEmph: 'pink',
+        markdownStrong: 'strong',
+        markdownHorizontalRule: 'border',
+        markdownListItem: 'violet',
+        markdownListEnumeration: 'orange',
+        markdownImage: 'azure',
+        markdownImageText: 'cyan',
+        markdownCodeBlock: 'fg',
+        syntaxComment: 'faint',
+        syntaxKeyword: 'violet',
+        syntaxFunction: 'cyan',
+        syntaxVariable: 'fg',
+        syntaxString: 'lime',
+        syntaxNumber: 'orange',
+        syntaxType: 'azure',
+        syntaxOperator: 'pink',
+        syntaxPunctuation: 'meta',
+      },
+    }, null, 2) + '\n',
+  },
+  {
+    id: 'crush',
+    cat: 'agents',
+    label: 'Crush',
+    dir: 'crush',
+    filename: p => `${p.slug}.json`,
+    hint: p => `Save to ~/.config/crush/themes/${p.slug}.json and pick "${p.slug}" via ctrl+p Themes`,
+    build: p => JSON.stringify({
+      'Background Color': p.bg,
+      'Foreground Color': p.fg,
+      'Bold Color': p.strong,
+      'Cursor Color': p.violet,
+      'Cursor Text Color': p.chipFg,
+      'Selection Color': p.bgSelect,
+      'Selected Text Color': p.strong,
+      ...Object.fromEntries(p.ansi.map((hex, i) => [`Ansi ${i} Color`, hex])),
+    }, null, 2) + '\n',
+  },
+  {
+    id: 'herdr',
+    cat: 'agents',
+    label: 'Herdr',
+    dir: 'herdr',
+    filename: p => `${p.slug}.toml`,
+    hint: () => 'Paste into ~/.config/herdr/config.toml and run herdr server reload-config',
+    build: p => `# ${p.name} for Herdr
+[theme]
+name = "${p.type === 'dark' ? 'catppuccin' : 'catppuccin-latte'}"
+
+[theme.custom]
+panel_bg      = "${p.bg}"
+sidebar_bg    = "${p.bgPanel}"
+active_row_bg = "${p.bgHover}"
+selection_bg  = "${p.bgSelect}"
+surface0      = "${p.bgSurface}"
+surface1      = "${p.bgHover}"
+overlay0      = "${p.border}"
+overlay1      = "${p.faint}"
+text          = "${p.fg}"
+subtext0      = "${p.meta}"
+accent        = "${p.violet}"
+mauve         = "${p.violet}"
+peach         = "${p.orange}"
+teal          = "${p.cyan}"
+blue          = "${p.azure}"
+green         = "${p.lime}"
+yellow        = "${p.yellow}"
+red           = "${p.red}"
+`,
+  },
+  {
+    id: 'hermes',
+    cat: 'agents',
+    label: 'Hermes',
+    dir: 'hermes',
+    filename: p => `${p.slug}.yaml`,
+    hint: p => `Save to ~/.hermes/skins/${p.slug}.yaml and run /skin ${p.slug}`,
+    build: p => `# ${p.name} skin for Hermes Agent
+name: ${p.slug}
+description: "${p.name} OKLCH palette for Hermes CLI"
+
+colors:
+  banner_border: "${p.borderFocus}"
+  banner_title: "${p.violet}"
+  banner_accent: "${p.cyan}"
+  banner_dim: "${p.faint}"
+  banner_text: "${p.fg}"
+  ui_accent: "${p.pink}"
+  ui_label: "${p.lime}"
+`,
+  },
+  {
+    id: 'goose',
+    cat: 'agents',
+    label: 'Goose CLI',
+    dir: 'goose',
+    filename: p => `${p.slug}.tmTheme`,
+    hint: p => `Save to $(bat --config-dir)/themes/${p.slug}.tmTheme, run bat cache --build, and set goose_cli_${p.type}_theme: "${p.slug}" in ~/.config/goose/config.yaml`,
+    build: buildTmTheme,
+  },
+
+  // ── EDITORS & IDES ──
   {
     id: 'vscode',
     cat: 'editors',
@@ -347,166 +964,7 @@ azure = "${p.azure}"
     }, null, 2) + '\n',
   },
 
-  // Terminals
-  {
-    id: 'ghostty',
-    cat: 'terminals',
-    label: 'Ghostty',
-    dir: 'ghostty',
-    filename: p => p.slug,
-    hint: p => `Save to ~/.config/ghostty/themes/${p.slug} and set theme = ${p.slug}`,
-    build: p => `# ${p.name} for Ghostty
-background = ${p.bg}
-foreground = ${p.fg}
-cursor-color = ${p.violet}
-cursor-text = ${p.chipFg}
-selection-background = ${p.bgSelect}
-selection-foreground = ${p.strong}
-
-${p.ansi.map((hex, i) => `palette = ${i}=${hex}`).join('\n')}
-`,
-  },
-  {
-    id: 'kitty',
-    cat: 'terminals',
-    label: 'Kitty',
-    dir: 'kitty',
-    filename: p => `${p.slug}.conf`,
-    hint: p => `Save to ~/.config/kitty/themes/${p.slug}.conf and add include themes/${p.slug}.conf`,
-    build: p => `# ${p.name} for Kitty
-foreground            ${p.fg}
-background            ${p.bg}
-selection_foreground  ${p.strong}
-selection_background  ${p.bgSelect}
-cursor                ${p.violet}
-cursor_text_color     ${p.chipFg}
-url_color             ${p.azure}
-
-active_border_color   ${p.borderFocus}
-inactive_border_color ${p.borderQuiet}
-active_tab_foreground ${p.strong}
-active_tab_background ${p.bgSurface}
-inactive_tab_foreground ${p.meta}
-inactive_tab_background ${p.bgPanel}
-
-${p.ansi.map((hex, i) => `color${String(i).padEnd(2, ' ')} ${hex}`).join('\n')}
-`,
-  },
-  {
-    id: 'alacritty',
-    cat: 'terminals',
-    label: 'Alacritty',
-    dir: 'alacritty',
-    filename: p => `${p.slug}.toml`,
-    hint: p => `Import in ~/.config/alacritty/alacritty.toml via general.import = ["${p.slug}.toml"]`,
-    build: p => `# ${p.name} for Alacritty
-[colors.primary]
-background = "${p.bg}"
-foreground = "${p.fg}"
-
-[colors.cursor]
-text = "${p.chipFg}"
-cursor = "${p.violet}"
-
-[colors.selection]
-text = "${p.strong}"
-background = "${p.bgSelect}"
-
-[colors.normal]
-black   = "${p.ansi[0]}"
-red     = "${p.ansi[1]}"
-green   = "${p.ansi[2]}"
-yellow  = "${p.ansi[3]}"
-blue    = "${p.ansi[4]}"
-magenta = "${p.ansi[5]}"
-cyan    = "${p.ansi[6]}"
-white   = "${p.ansi[7]}"
-
-[colors.bright]
-black   = "${p.ansi[8]}"
-red     = "${p.ansi[9]}"
-green   = "${p.ansi[10]}"
-yellow  = "${p.ansi[11]}"
-blue    = "${p.ansi[12]}"
-magenta = "${p.ansi[13]}"
-cyan    = "${p.ansi[14]}"
-white   = "${p.ansi[15]}"
-`,
-  },
-  {
-    id: 'wezterm',
-    cat: 'terminals',
-    label: 'WezTerm',
-    dir: 'wezterm',
-    filename: p => `${p.slug}.toml`,
-    hint: p => `Save to ~/.config/wezterm/colors/${p.slug}.toml and set config.color_scheme = "${p.name}"`,
-    build: p => `# ${p.name} for WezTerm
-[metadata]
-name = "${p.name}"
-
-[colors]
-foreground = "${p.fg}"
-background = "${p.bg}"
-cursor_bg = "${p.violet}"
-cursor_fg = "${p.chipFg}"
-cursor_border = "${p.violet}"
-selection_bg = "${p.bgSelect}"
-selection_fg = "${p.strong}"
-scrollbar_thumb = "${p.border}"
-split = "${p.borderQuiet}"
-
-ansi = [
-  ${p.ansi.slice(0, 8).map(h => `"${h}"`).join(', ')},
-]
-brights = [
-  ${p.ansi.slice(8, 16).map(h => `"${h}"`).join(', ')},
-]
-`,
-  },
-  {
-    id: 'wt',
-    cat: 'terminals',
-    label: 'Windows Terminal',
-    dir: 'windows-terminal',
-    filename: p => `${p.slug}.json`,
-    hint: () => 'Paste into the "schemes" array in Windows Terminal settings.json',
-    build: p => JSON.stringify({
-      name: p.name,
-      background: p.bg,
-      foreground: p.fg,
-      cursorColor: p.violet,
-      selectionBackground: p.bgSelect,
-      black: p.ansi[0], red: p.ansi[1], green: p.ansi[2], yellow: p.ansi[3],
-      blue: p.ansi[4], purple: p.ansi[5], cyan: p.ansi[6], white: p.ansi[7],
-      brightBlack: p.ansi[8], brightRed: p.ansi[9], brightGreen: p.ansi[10], brightYellow: p.ansi[11],
-      brightBlue: p.ansi[12], brightPurple: p.ansi[13], brightCyan: p.ansi[14], brightWhite: p.ansi[15],
-    }, null, 2) + '\n',
-  },
-  {
-    id: 'iterm2',
-    cat: 'terminals',
-    label: 'iTerm2',
-    dir: 'iterm2',
-    filename: p => `${p.name.replace(' ', '-')}.itermcolors`,
-    hint: () => 'Download and import in iTerm2 under Settings, Profiles, Colors',
-    build: p => `<?xml version="1.0" encoding="UTF-8"?>
-<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
-<plist version="1.0">
-<dict>
-${p.ansi.map((hex, i) => itermEntry(`Ansi ${i} Color`, hex)).join('\n')}
-${itermEntry('Background Color', p.bg)}
-${itermEntry('Foreground Color', p.fg)}
-${itermEntry('Bold Color', p.strong)}
-${itermEntry('Cursor Color', p.violet)}
-${itermEntry('Cursor Text Color', p.chipFg)}
-${itermEntry('Selection Color', p.bgSelect)}
-${itermEntry('Selected Text Color', p.strong)}
-</dict>
-</plist>
-`,
-  },
-
-  // Web and CLI
+  // ── WEB ──
   {
     id: 'css',
     cat: 'web',
@@ -580,58 +1038,6 @@ ${itermEntry('Selected Text Color', p.strong)}
 `,
   },
   {
-    id: 'ka',
-    cat: 'web',
-    label: 'ka CLI',
-    dir: 'ka',
-    filename: p => `${p.slug}.toml`,
-    hint: p => `Save to ~/.config/ka/themes/${p.slug}.toml and run /theme ${p.slug}`,
-    build: p => `# ${p.name} theme for ka
-[color]
-bg             = "${p.bg}"
-bg_panel       = "${p.bgPanel}"
-bg_surface     = "${p.bgSurface}"
-bg_code        = "${p.bgCode}"
-bg_user        = "${p.bgUser}"
-bg_tool        = "${p.bgTool}"
-bg_err_tint    = "${p.bgErrTint}"
-bg_select      = "${p.bgSelect}"
-bg_hover       = "${p.bgHover}"
-shadow         = "${p.shadow}"
-
-fg             = "${p.fg}"
-strong         = "${p.strong}"
-ink_dim        = "${p.dim}"
-meta           = "${p.meta}"
-faint          = "${p.faint}"
-chip_fg        = "${p.chipFg}"
-
-border         = "${p.border}"
-border_focus   = "${p.borderFocus}"
-border_quiet   = "${p.borderQuiet}"
-rule           = "${p.rule}"
-
-accent         = "${p.violet}"
-user           = "${p.orange}"
-tool           = "${p.cyan}"
-think          = "${p.pink}"
-ok             = "${p.lime}"
-warn           = "${p.yellow}"
-err            = "${p.red}"
-link           = "${p.azure}"
-sel_bg         = "${p.bgSelect}"
-sel_fg         = "${p.strong}"
-
-heading        = "${p.violet}"
-code_inline    = "${p.orange}"
-code_block     = "${p.fg}"
-syntax_comment = "${p.faint}"
-syntax_keyword = "${p.violet}"
-syntax_string  = "${p.lime}"
-syntax_number  = "${p.orange}"
-`,
-  },
-  {
     id: 'json',
     cat: 'web',
     label: 'Raw JSON',
@@ -643,9 +1049,10 @@ syntax_number  = "${p.orange}"
 ];
 
 const portsDir = path.join(root, 'ports');
+fs.rmSync(portsDir, { recursive: true, force: true });
 fs.mkdirSync(portsDir, { recursive: true });
 
-const manifest = { editors: [], terminals: [], web: [] };
+const manifest = { terminals: [], agents: [], editors: [], web: [] };
 let fileCount = 0;
 
 for (const port of PORTS) {
@@ -680,4 +1087,4 @@ fs.writeFileSync(
   'utf8'
 );
 
-console.log(`Built ${fileCount} port files and ports/manifest.json`);
+console.log(`Built ${fileCount} port files across ${PORTS.length} apps and ports/manifest.json`);

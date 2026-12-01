@@ -1,78 +1,4 @@
 {
-  "editors": [
-    {
-      "id": "vscode",
-      "label": "VS Code",
-      "files": {
-        "dark": {
-          "filename": "essence-dark-color-theme.json",
-          "path": "ports/vscode/essence-dark-color-theme.json"
-        },
-        "light": {
-          "filename": "essence-light-color-theme.json",
-          "path": "ports/vscode/essence-light-color-theme.json"
-        }
-      },
-      "hints": {
-        "dark": "Place inside a VS Code theme extension or reference via workbench.colorCustomizations",
-        "light": "Place inside a VS Code theme extension or reference via workbench.colorCustomizations"
-      }
-    },
-    {
-      "id": "neovim",
-      "label": "Neovim",
-      "files": {
-        "dark": {
-          "filename": "essence-dark.lua",
-          "path": "ports/neovim/essence-dark.lua"
-        },
-        "light": {
-          "filename": "essence-light.lua",
-          "path": "ports/neovim/essence-light.lua"
-        }
-      },
-      "hints": {
-        "dark": "Save to ~/.config/nvim/colors/essence-dark.lua then run :colorscheme essence-dark",
-        "light": "Save to ~/.config/nvim/colors/essence-light.lua then run :colorscheme essence-light"
-      }
-    },
-    {
-      "id": "helix",
-      "label": "Helix",
-      "files": {
-        "dark": {
-          "filename": "essence-dark.toml",
-          "path": "ports/helix/essence-dark.toml"
-        },
-        "light": {
-          "filename": "essence-light.toml",
-          "path": "ports/helix/essence-light.toml"
-        }
-      },
-      "hints": {
-        "dark": "Save to ~/.config/helix/themes/essence-dark.toml and set theme = \"essence-dark\" in config.toml",
-        "light": "Save to ~/.config/helix/themes/essence-light.toml and set theme = \"essence-light\" in config.toml"
-      }
-    },
-    {
-      "id": "zed",
-      "label": "Zed",
-      "files": {
-        "dark": {
-          "filename": "essence-dark.json",
-          "path": "ports/zed/essence-dark.json"
-        },
-        "light": {
-          "filename": "essence-light.json",
-          "path": "ports/zed/essence-light.json"
-        }
-      },
-      "hints": {
-        "dark": "Place in ~/.config/zed/themes/essence-dark.json and select \"Essence Dark\" in Theme Selector",
-        "light": "Place in ~/.config/zed/themes/essence-light.json and select \"Essence Light\" in Theme Selector"
-      }
-    }
-  ],
   "terminals": [
     {
       "id": "ghostty",
@@ -183,6 +109,244 @@
       }
     }
   ],
+  "agents": [
+    {
+      "id": "codex",
+      "label": "Codex CLI",
+      "files": {
+        "dark": {
+          "filename": "essence-dark.tmTheme",
+          "path": "ports/codex/essence-dark.tmTheme"
+        },
+        "light": {
+          "filename": "essence-light.tmTheme",
+          "path": "ports/codex/essence-light.tmTheme"
+        }
+      },
+      "hints": {
+        "dark": "Save to ~/.codex/themes/essence-dark.tmTheme and run /theme or set theme = \"essence-dark\" under [tui] in ~/.codex/config.toml",
+        "light": "Save to ~/.codex/themes/essence-light.tmTheme and run /theme or set theme = \"essence-light\" under [tui] in ~/.codex/config.toml"
+      }
+    },
+    {
+      "id": "claude",
+      "label": "Claude Code",
+      "files": {
+        "dark": {
+          "filename": "essence-dark.json",
+          "path": "ports/claude/essence-dark.json"
+        },
+        "light": {
+          "filename": "essence-light.json",
+          "path": "ports/claude/essence-light.json"
+        }
+      },
+      "hints": {
+        "dark": "Save to ~/.claude/themes/essence-dark.json and select \"Essence Dark\" via /theme",
+        "light": "Save to ~/.claude/themes/essence-light.json and select \"Essence Light\" via /theme"
+      }
+    },
+    {
+      "id": "pi",
+      "label": "Pi",
+      "files": {
+        "dark": {
+          "filename": "essence-dark.json",
+          "path": "ports/pi/essence-dark.json"
+        },
+        "light": {
+          "filename": "essence-light.json",
+          "path": "ports/pi/essence-light.json"
+        }
+      },
+      "hints": {
+        "dark": "Save to ~/.pi/agent/themes/essence-dark.json and run pi --use-theme essence-dark",
+        "light": "Save to ~/.pi/agent/themes/essence-light.json and run pi --use-theme essence-light"
+      }
+    },
+    {
+      "id": "omp",
+      "label": "Oh My Pi (omp)",
+      "files": {
+        "dark": {
+          "filename": "essence-dark.json",
+          "path": "ports/omp/essence-dark.json"
+        },
+        "light": {
+          "filename": "essence-light.json",
+          "path": "ports/omp/essence-light.json"
+        }
+      },
+      "hints": {
+        "dark": "Save to ~/.omp/agent/themes/essence-dark.json and select \"essence-dark\" in /settings",
+        "light": "Save to ~/.omp/agent/themes/essence-light.json and select \"essence-light\" in /settings"
+      }
+    },
+    {
+      "id": "opencode",
+      "label": "OpenCode",
+      "files": {
+        "dark": {
+          "filename": "essence-dark.json",
+          "path": "ports/opencode/essence-dark.json"
+        },
+        "light": {
+          "filename": "essence-light.json",
+          "path": "ports/opencode/essence-light.json"
+        }
+      },
+      "hints": {
+        "dark": "Save to ~/.config/opencode/themes/essence-dark.json and select \"essence-dark\" via /theme",
+        "light": "Save to ~/.config/opencode/themes/essence-light.json and select \"essence-light\" via /theme"
+      }
+    },
+    {
+      "id": "crush",
+      "label": "Crush",
+      "files": {
+        "dark": {
+          "filename": "essence-dark.json",
+          "path": "ports/crush/essence-dark.json"
+        },
+        "light": {
+          "filename": "essence-light.json",
+          "path": "ports/crush/essence-light.json"
+        }
+      },
+      "hints": {
+        "dark": "Save to ~/.config/crush/themes/essence-dark.json and pick \"essence-dark\" via ctrl+p Themes",
+        "light": "Save to ~/.config/crush/themes/essence-light.json and pick \"essence-light\" via ctrl+p Themes"
+      }
+    },
+    {
+      "id": "herdr",
+      "label": "Herdr",
+      "files": {
+        "dark": {
+          "filename": "essence-dark.toml",
+          "path": "ports/herdr/essence-dark.toml"
+        },
+        "light": {
+          "filename": "essence-light.toml",
+          "path": "ports/herdr/essence-light.toml"
+        }
+      },
+      "hints": {
+        "dark": "Paste into ~/.config/herdr/config.toml and run herdr server reload-config",
+        "light": "Paste into ~/.config/herdr/config.toml and run herdr server reload-config"
+      }
+    },
+    {
+      "id": "hermes",
+      "label": "Hermes",
+      "files": {
+        "dark": {
+          "filename": "essence-dark.yaml",
+          "path": "ports/hermes/essence-dark.yaml"
+        },
+        "light": {
+          "filename": "essence-light.yaml",
+          "path": "ports/hermes/essence-light.yaml"
+        }
+      },
+      "hints": {
+        "dark": "Save to ~/.hermes/skins/essence-dark.yaml and run /skin essence-dark",
+        "light": "Save to ~/.hermes/skins/essence-light.yaml and run /skin essence-light"
+      }
+    },
+    {
+      "id": "goose",
+      "label": "Goose CLI",
+      "files": {
+        "dark": {
+          "filename": "essence-dark.tmTheme",
+          "path": "ports/goose/essence-dark.tmTheme"
+        },
+        "light": {
+          "filename": "essence-light.tmTheme",
+          "path": "ports/goose/essence-light.tmTheme"
+        }
+      },
+      "hints": {
+        "dark": "Save to $(bat --config-dir)/themes/essence-dark.tmTheme, run bat cache --build, and set goose_cli_dark_theme: \"essence-dark\" in ~/.config/goose/config.yaml",
+        "light": "Save to $(bat --config-dir)/themes/essence-light.tmTheme, run bat cache --build, and set goose_cli_light_theme: \"essence-light\" in ~/.config/goose/config.yaml"
+      }
+    }
+  ],
+  "editors": [
+    {
+      "id": "vscode",
+      "label": "VS Code",
+      "files": {
+        "dark": {
+          "filename": "essence-dark-color-theme.json",
+          "path": "ports/vscode/essence-dark-color-theme.json"
+        },
+        "light": {
+          "filename": "essence-light-color-theme.json",
+          "path": "ports/vscode/essence-light-color-theme.json"
+        }
+      },
+      "hints": {
+        "dark": "Place inside a VS Code theme extension or reference via workbench.colorCustomizations",
+        "light": "Place inside a VS Code theme extension or reference via workbench.colorCustomizations"
+      }
+    },
+    {
+      "id": "neovim",
+      "label": "Neovim",
+      "files": {
+        "dark": {
+          "filename": "essence-dark.lua",
+          "path": "ports/neovim/essence-dark.lua"
+        },
+        "light": {
+          "filename": "essence-light.lua",
+          "path": "ports/neovim/essence-light.lua"
+        }
+      },
+      "hints": {
+        "dark": "Save to ~/.config/nvim/colors/essence-dark.lua then run :colorscheme essence-dark",
+        "light": "Save to ~/.config/nvim/colors/essence-light.lua then run :colorscheme essence-light"
+      }
+    },
+    {
+      "id": "helix",
+      "label": "Helix",
+      "files": {
+        "dark": {
+          "filename": "essence-dark.toml",
+          "path": "ports/helix/essence-dark.toml"
+        },
+        "light": {
+          "filename": "essence-light.toml",
+          "path": "ports/helix/essence-light.toml"
+        }
+      },
+      "hints": {
+        "dark": "Save to ~/.config/helix/themes/essence-dark.toml and set theme = \"essence-dark\" in config.toml",
+        "light": "Save to ~/.config/helix/themes/essence-light.toml and set theme = \"essence-light\" in config.toml"
+      }
+    },
+    {
+      "id": "zed",
+      "label": "Zed",
+      "files": {
+        "dark": {
+          "filename": "essence-dark.json",
+          "path": "ports/zed/essence-dark.json"
+        },
+        "light": {
+          "filename": "essence-light.json",
+          "path": "ports/zed/essence-light.json"
+        }
+      },
+      "hints": {
+        "dark": "Place in ~/.config/zed/themes/essence-dark.json and select \"Essence Dark\" in Theme Selector",
+        "light": "Place in ~/.config/zed/themes/essence-light.json and select \"Essence Light\" in Theme Selector"
+      }
+    }
+  ],
   "web": [
     {
       "id": "css",
@@ -218,24 +382,6 @@
       "hints": {
         "dark": "Import in your Tailwind CSS v4 entrypoint",
         "light": "Import in your Tailwind CSS v4 entrypoint"
-      }
-    },
-    {
-      "id": "ka",
-      "label": "ka CLI",
-      "files": {
-        "dark": {
-          "filename": "essence-dark.toml",
-          "path": "ports/ka/essence-dark.toml"
-        },
-        "light": {
-          "filename": "essence-light.toml",
-          "path": "ports/ka/essence-light.toml"
-        }
-      },
-      "hints": {
-        "dark": "Save to ~/.config/ka/themes/essence-dark.toml and run /theme essence-dark",
-        "light": "Save to ~/.config/ka/themes/essence-light.toml and run /theme essence-light"
       }
     },
     {

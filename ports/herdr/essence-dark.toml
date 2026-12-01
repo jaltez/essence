@@ -1,0 +1,23 @@
+# Essence Dark for Herdr
+[theme]
+name = "catppuccin"
+
+[theme.custom]
+panel_bg      = "#171615"
+sidebar_bg    = "#10100F"
+active_row_bg = "#272523"
+selection_bg  = "#2B2636"
+surface0      = "#1F1E1C"
+surface1      = "#272523"
+overlay0      = "#3C3935"
+overlay1      = "#94908A"
+text          = "#E3E0DC"
+subtext0      = "#A7A29C"
+accent        = "#C0A3FF"
+mauve         = "#C0A3FF"
+peach         = "#FCA169"
+teal          = "#60D3E9"
+blue          = "#7CBBFC"
+green         = "#9DD677"
+yellow        = "#ECC865"
+red           = "#FE8589"

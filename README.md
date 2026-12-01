@@ -5,7 +5,7 @@
 <h1 align="center">Essence</h1>
 
 <p align="center">
-  Warm graphite and warm paper color scheme calibrated in OKLCH for code editors and terminals.<br />
+  Warm graphite and warm paper color scheme calibrated in OKLCH for terminals, AI coding agents, and editors.<br />
   <a href="https://jaltez.github.io/essence/">Live preview and downloads</a>
 </p>
 
@@ -26,15 +26,16 @@ Dark mode uses warm graphite `#171615` with `#E3E0DC` primary text. Light mode u
 
 ## Ports
 
-Each directory in `ports/` contains both dark and light files:
+Each directory in `ports/` contains both dark and light files (44 files across 22 apps). Essence is built into `ka` by default, so no separate file is needed there.
 
-- Editors and IDEs: `ports/vscode/`, `ports/neovim/`, `ports/helix/`, `ports/zed/`
-- Terminals: `ports/ghostty/`, `ports/kitty/`, `ports/alacritty/`, `ports/wezterm/`, `ports/windows-terminal/`, `ports/iterm2/`
-- Web and CLI: `ports/css/`, `ports/tailwind/`, `ports/ka/`, `ports/json/`
+- **Terminals:** `ports/ghostty/`, `ports/kitty/`, `ports/alacritty/`, `ports/wezterm/`, `ports/windows-terminal/`, `ports/iterm2/`
+- **AI & Agents:** `ports/codex/`, `ports/claude/`, `ports/pi/`, `ports/omp/`, `ports/opencode/`, `ports/crush/`, `ports/herdr/`, `ports/hermes/`, `ports/goose/`
+- **Editors & IDEs:** `ports/vscode/`, `ports/neovim/`, `ports/helix/`, `ports/zed/`
+- **Web:** `ports/css/`, `ports/tailwind/`, `ports/json/`
 
 ## Rebuilding port files
 
-`palette.json` is the source for all color values. Run Node to rebuild the 28 port files and `ports/manifest.json`:
+`palette.json` is the source for all color values. Run Node to rebuild all 44 port files and `ports/manifest.json`:
 
 ```sh
 node scripts/build.mjs

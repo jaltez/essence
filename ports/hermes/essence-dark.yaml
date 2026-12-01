@@ -1,0 +1,12 @@
+# Essence Dark skin for Hermes Agent
+name: essence-dark
+description: "Essence Dark OKLCH palette for Hermes CLI"
+
+colors:
+  banner_border: "#8A6FD0"
+  banner_title: "#C0A3FF"
+  banner_accent: "#60D3E9"
+  banner_dim: "#94908A"
+  banner_text: "#E3E0DC"
+  ui_accent: "#EF93D9"
+  ui_label: "#9DD677"

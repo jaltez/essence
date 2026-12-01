@@ -1,0 +1,23 @@
+# Essence Light for Herdr
+[theme]
+name = "catppuccin-latte"
+
+[theme.custom]
+panel_bg      = "#FBF8F3"
+sidebar_bg    = "#F2EEE8"
+active_row_bg = "#EAE5DD"
+selection_bg  = "#EBE4F7"
+surface0      = "#FFFFFF"
+surface1      = "#EAE5DD"
+overlay0      = "#D3CFC8"
+overlay1      = "#746F6A"
+text          = "#201E1C"
+subtext0      = "#5D5954"
+accent        = "#6A43B0"
+mauve         = "#6A43B0"
+peach         = "#AE4F0C"
+teal          = "#087485"
+blue          = "#1063AE"
+green         = "#417820"
+yellow        = "#91680A"
+red           = "#B12532"

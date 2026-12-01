@@ -1,0 +1,12 @@
+# Essence Light skin for Hermes Agent
+name: essence-light
+description: "Essence Light OKLCH palette for Hermes CLI"
+
+colors:
+  banner_border: "#6A43B0"
+  banner_title: "#6A43B0"
+  banner_accent: "#087485"
+  banner_dim: "#746F6A"
+  banner_text: "#201E1C"
+  ui_accent: "#9F337F"
+  ui_label: "#417820"
